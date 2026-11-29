@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Online Simulation 4 — ParaPathways Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12141F; --paper:#EFEDE4; --surface:#FFFFFF;
+  --navy:#131C47; --navy-2:#1E2C6B; --navy-ink:#ffffff; --gold:#D6A61E; --gold-ink:#1B1500;
+  --line:#D3CFC0; --line-strong:#B7B29E;
+  --muted:#3E4155; --muted-2:#6B6E82;
+  --brick:#B23A26; --brick-ink:#ffffff;
+  --shadow: 0 2px 4px rgba(18,20,31,.06), 0 16px 32px -18px rgba(18,20,31,.28);
+  --radius: 10px;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:"Work Sans",system-ui,sans-serif; font-size:16.5px; line-height:1.6; padding-inline:20px;}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.01em; text-wrap:balance; margin:0; color:var(--ink);}
+.eyebrow,.btn,.stat-num,.step-label,.section-tag{font-family:"Barlow Condensed",system-ui,sans-serif;}
+.mono,.stat-num,.subject-chip b{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums;}
+a{color:inherit;}
+.shell{max-width:640px; margin:0 auto; padding-block:0 56px;}
+.topbar{display:flex; align-items:center; gap:10px; padding-block:18px; margin-bottom:0;}
+.topbar .mark{width:30px; height:30px; flex:none;}
+.topbar .brand{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; color:var(--navy);}
+.topbar .brand-sub{font-family:"Work Sans",sans-serif; font-size:.82rem; color:var(--muted-2);}
+.back-link{display:inline-block; margin:18px 0; font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.02em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.4em .9em; border-radius:5px; text-decoration:none;}
+.hero{background:var(--navy); color:var(--navy-ink); margin-top:8px; padding:32px 24px 44px; border-radius:14px; border-bottom:5px solid var(--gold);}
+.eyebrow{display:inline-flex; align-items:center; gap:.5em; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.3em .8em; border-radius:4px;}
+.hero h1{font-size:clamp(2.1rem,7vw,2.85rem); line-height:1.05; margin-top:.7rem; max-width:19ch; color:#fff;}
+.hero p.lede{margin-top:.9rem; color:#D9DDF2; font-size:1.1rem; max-width:42ch; font-weight:400;}
+.vitals{margin:-24px 10px 0; background:var(--surface); border:2px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; position:relative; z-index:2;}
+.vitals-head{padding:10px 18px; background:var(--ink); color:#fff;}
+.vitals-head .label{font-family:"Barlow Condensed",sans-serif; font-size:.85rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;}
+.vitals-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+.vitals-grid .cell{padding:16px 10px; border-right:1px solid var(--line); border-top:1px solid var(--line); text-align:center;}
+.vitals-grid .cell:nth-child(4n){border-right:none;}
+.vitals-grid .cell:nth-child(-n+4){border-top:none;}
+.stat-num{font-size:2rem; font-weight:700; color:var(--navy); line-height:1; display:block;}
+.stat-label{margin-top:6px; font-family:"Work Sans",sans-serif; font-size:.72rem; color:var(--muted); line-height:1.3; text-transform:uppercase; letter-spacing:.02em; font-weight:600;}
+.section-tag{display:inline-flex; align-items:center; gap:.5em; margin-top:48px; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--navy); padding:.4em .9em; border-radius:4px;}
+h2.section-title{margin-top:14px; font-size:1.7rem;}
+.chart{margin-top:18px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.chart-row{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:20px 20px; align-items:start;}
+.chart-row + .chart-row{border-top:1px solid var(--line);}
+.chart-row .idx{width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem;}
+.chart-row .step-label{font-weight:700; font-size:1.12rem; margin:0 0 .3rem; text-transform:none; font-family:"Work Sans",sans-serif; color:var(--ink);}
+.chart-row p{margin:0; color:var(--muted); font-size:.98rem;}
+.cta-row{margin:14px 20px 20px; display:flex; flex-wrap:wrap; gap:10px;}
+.btn{display:inline-flex; align-items:center; gap:.55em; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.02em; text-transform:uppercase; padding:.7em 1.3em; border-radius:6px; text-decoration:none; border:2px solid transparent;}
+.btn-navy{background:var(--navy); color:#fff;}
+.btn-gold{background:var(--gold); color:var(--gold-ink);}
+.btn-brick{background:var(--brick); color:var(--brick-ink);}
+.btn-ghost{background:#fff; color:var(--navy); border-color:var(--ink);}
+.subject-chip{margin:0 20px 20px; display:inline-block; font-family:"Work Sans",sans-serif; font-size:.85rem; color:var(--ink); background:#fff; border:2px dashed var(--brick); border-radius:6px; padding:.55em .8em;}
+.alt-path{margin-top:22px; padding:16px 18px; border:2px solid var(--line-strong); color:var(--muted); font-size:.95rem; background:var(--surface); border-radius:var(--radius);}
+.alt-path b{color:var(--ink);}
+.todo{display:inline-block; margin:0 20px 14px; font-size:.8rem; font-weight:700; color:var(--brick); font-family:"IBM Plex Mono",monospace;}
+.soon{margin-top:28px; padding:32px 22px; text-align:center; border:2px dashed var(--line-strong); border-radius:var(--radius); background:var(--surface); color:var(--muted);}
+.soon b{color:var(--ink); display:block; margin-bottom:.4em; font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; text-transform:uppercase;}
+.hub-card{margin-top:22px; padding:22px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.hub-card h3{font-size:1.35rem;}
+.hub-card p{color:var(--muted); font-size:.98rem; margin:.6rem 0 0; font-family:"Work Sans",sans-serif; text-transform:none;}
+.hub-card .cta-row{margin:16px 0 0; padding:0;}
+footer{margin-top:52px; padding-top:22px; border-top:2px solid var(--ink); color:var(--muted-2); font-size:.82rem;}
+footer p{margin:.25em 0;}
+@media (max-width:520px){
+  .vitals-grid{grid-template-columns:repeat(2,1fr);}
+  .vitals-grid .cell:nth-child(2n){border-right:none;}
+  .vitals-grid .cell:nth-child(-n+2){border-top:none;}
+  .vitals-grid .cell:nth-child(3),.vitals-grid .cell:nth-child(4){border-top:1px solid var(--line);}
+}
+
+:root{--ok:#1D6B3F; --ok-soft:#E4F2EA; --bad:#B3402A; --bad-soft:#FBE9E4;}
+.shell.wide{max-width:760px;}
+.card-list{display:flex; flex-direction:column; gap:12px; margin-top:18px;}
+.tcard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); text-decoration:none;}
+.tcard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.tcard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.tcard .go{flex:none; font-family:"Work Sans",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px;}
+.note{margin-top:22px; padding:14px 16px; border-left:3px solid var(--line-strong); background:var(--surface); border-radius:0 var(--radius) var(--radius) 0; color:var(--muted); font-size:.92rem;}
+.btn[disabled]{opacity:.45; cursor:not-allowed;}
+button.btn{cursor:pointer; font-family:"Work Sans",system-ui,sans-serif;}
+.panel{margin-top:22px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.panel h2{font-family:"Work Sans",sans-serif; font-size:1.05rem; margin:0 0 .6rem;}
+.panel p{margin:.5rem 0; color:var(--muted);}
+.panel ul{margin:.5rem 0 1rem; padding-left:1.2rem; color:var(--muted);}
+.gate{display:flex; gap:.7rem; align-items:flex-start; margin:14px 0 16px; font-size:.95rem;}
+.gate input{margin-top:.25rem; width:18px; height:18px; accent-color:var(--navy); flex:none;}
+.runbar{position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; margin-top:16px; background:var(--navy); color:#fff; border-radius:var(--radius); font-family:"Work Sans",sans-serif; font-size:.82rem; font-weight:600;}
+.runbar .mono{font-size:.9rem;}
+.bar{height:6px; border-radius:3px; background:var(--line); overflow:hidden;}
+.bar > i{display:block; height:100%; background:var(--navy-2);}
+.q{margin-top:18px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.q .qno{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--navy-2); font-weight:600; letter-spacing:.04em;}
+.q .qdom{font-family:"Work Sans",sans-serif; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); margin-left:.6rem;}
+.q .stem{margin:.6rem 0 .9rem; font-size:1.02rem; line-height:1.5;}
+.opt{display:flex; gap:.8rem; width:100%; text-align:left; align-items:flex-start; padding:.75rem .85rem; margin-top:.5rem; background:var(--paper); border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); cursor:pointer;}
+.opt .l{flex:none; width:1.7rem; height:1.7rem; border-radius:50%; border:1.5px solid var(--line-strong); display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--muted);}
+.opt .t{min-width:0; padding-top:.1rem; line-height:1.45;}
+.opt.sel{border-color:var(--navy); background:#E6E9F7;}
+.opt.sel .l{background:var(--navy); border-color:var(--navy); color:#fff;}
+.opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.secnav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap;}
+.secnav .mid{font-size:.82rem; color:var(--muted); font-family:"IBM Plex Mono",monospace;}
+.dots{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.dots button{width:2rem; height:2rem; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--muted); cursor:pointer;}
+.dots button.done{background:var(--navy); border-color:var(--navy); color:#fff;}
+.dots button.cur{outline:2px solid var(--gold); outline-offset:1px;}
+.score{margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+.score-top{padding:22px 20px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line);}
+.score-top .big{font-family:"IBM Plex Mono",monospace; font-size:2.6rem; font-weight:600; color:var(--navy); line-height:1;}
+.score-top .sub{color:var(--muted); font-size:.95rem; min-width:0;}
+.refline{position:relative; margin:18px 20px 6px; height:10px; border-radius:5px; background:var(--line);}
+.refline i{position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--navy-2);}
+.refline b{position:absolute; top:-5px; width:2px; height:20px; background:var(--gold);}
+.reflabel{margin:0 20px 18px; font-size:.78rem; color:var(--muted-2);}
+.dom{padding:0 20px 18px;}
+.dom-row{display:grid; grid-template-columns:minmax(0,1fr) 3.4rem; gap:4px 12px; margin-top:12px; font-size:.88rem;}
+.dom-row .n{font-family:"IBM Plex Mono",monospace; text-align:right; color:var(--navy); font-weight:600;}
+.dom-row .bar{grid-column:1 / -1;}
+.actions{display:flex; gap:10px; flex-wrap:wrap; padding:0 20px 22px;}
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-top:22px;}
+.tabs button{padding:.5em .9em; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); font:600 .82rem "Work Sans",sans-serif; cursor:pointer;}
+.tabs button[aria-pressed="true"]{background:var(--navy); color:#fff; border-color:var(--navy);}
+.rev .opt{cursor:default;}
+.rev .opt.right{border-color:var(--ok); background:var(--ok-soft);}
+.rev .opt.right .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.rev .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.rev .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.tag{display:inline-block; margin-left:.5rem; font:600 .68rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase;}
+.tag.ok{color:var(--ok);} .tag.bad{color:var(--bad);} .tag.skip{color:var(--muted-2);}
+.why{margin-top:14px; padding:14px 16px; border-radius:8px; background:#FBF1CF; border:1px solid #EBD6AE; font-size:.93rem;}
+.why h4{margin:0 0 .35rem; font:700 .72rem "Work Sans",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--gold);}
+.why p{margin:.3rem 0; color:var(--ink);}
+.why .others{margin-top:.6rem; padding-top:.6rem; border-top:1px dashed #E1C58E;}
+.why .others p{font-size:.9rem; color:var(--muted);}
+.why .others b{font-family:"IBM Plex Mono",monospace; color:var(--ink);}
+@media (max-width:520px){.q{padding:14px;} .runbar{font-size:.76rem;}}
+
+.callout{margin-top:26px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.callout.alert{border-color:var(--gold); background:#FBF1CF;}
+.callout h3{font-family:"Work Sans",sans-serif; font-size:1.1rem; margin:.4rem 0 0;}
+.callout p{margin:.6rem 0 0; color:var(--muted);}
+.feat{display:grid; grid-template-columns:28px 1fr; gap:12px; padding:14px 0; border-top:1px solid var(--line);}
+.feat:first-child{border-top:none; padding-top:0;}
+.feat .tick{width:24px; height:24px; border-radius:6px; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem;}
+.feat h3{font-family:"Work Sans",sans-serif; font-size:1rem; margin:0;}
+.feat p{margin:.2rem 0 0; color:var(--muted); font-size:.95rem;}
+.or{display:flex; align-items:center; gap:12px; margin:18px 0; color:var(--muted-2); font:600 .75rem "Work Sans",sans-serif; letter-spacing:.1em; text-transform:uppercase;}
+.or::before,.or::after{content:""; flex:1; height:1px; background:var(--line-strong);}
+.how{padding:20px; border-radius:var(--radius); border:1px solid var(--line); background:var(--surface);}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.how p{margin:0; color:var(--muted);}
+.how .cta-row{margin:14px 0 0;}
+.faq dt{font:600 1rem "Work Sans",sans-serif; margin-top:16px;}
+.faq dd{margin:.25rem 0 0; color:var(--muted);}
+.pk-head{margin-top:22px;}
+.pk-head .n{font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.06em; color:var(--navy-2); text-transform:uppercase;}
+.pk-head h2{font-family:"Work Sans",sans-serif; font-size:1.6rem; margin:.3rem 0 0;}
+.pcard{margin-top:16px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.pcard .qmeta{display:flex; gap:.7rem; align-items:baseline; font:600 .72rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--muted-2);}
+.pcard .qmeta .num{font-family:"IBM Plex Mono",monospace; color:var(--navy-2);}
+.pcard .qtext{margin:.6rem 0 .8rem; font-size:1.02rem; line-height:1.5;}
+.pcard .opt{cursor:pointer;}
+.pcard.answered .opt{cursor:default;}
+.pcard.answered .opt.correct{border-color:var(--ok); background:var(--ok-soft);}
+.pcard.answered .opt.correct .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.pcard.answered .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.pcard.answered .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.verdict{font:700 .78rem "Work Sans",sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-top:14px;}
+.verdict.good{color:var(--ok);} .verdict.bad{color:var(--bad);}
+.area-nav{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px;}
+.area-nav .btn{flex:1 1 30%; justify-content:center; text-align:center;}
+#score-readout{margin-left:auto; font:600 .75rem "IBM Plex Mono",monospace;}
+.acard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.acard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.acard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.acard .prog{font:600 .75rem "IBM Plex Mono",monospace; color:var(--navy-2);}
+.acard .go{flex:none; font:600 .8rem "Work Sans",sans-serif; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px; text-decoration:none;}
+.linkbtn{background:none; border:none; padding:0; font:600 .78rem "Work Sans",sans-serif; letter-spacing:.04em; color:var(--muted); text-decoration:underline; cursor:pointer;}
+
+:root{--correct:#1D6B3F; --incorrect:#B23A26; --correct-soft:#E3F1E8; --incorrect-soft:#F8E4E0; --muted-2:#6B6E82;}
+.btn-teal{background:var(--navy); color:#fff;}
+.callout.alert{background:#FBF1CF; border-color:var(--gold);}
+.tcard h3,.acard h3{font-size:1.2rem; text-transform:uppercase;}
+.tcard p,.acard p{font-family:"Work Sans",sans-serif; text-transform:none;}
+.tcard .go,.acard .go{font-family:"Barlow Condensed",sans-serif; font-size:1rem;}
+.why h4{color:var(--brick);}
+.why .others{border-top-color:#D8C27A;}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.bonusban{background:var(--navy); color:#fff; border:3px solid var(--gold); border-radius:var(--radius); padding:20px 18px; margin:22px 0; text-align:center; box-shadow:0 8px 22px -12px rgba(19,28,71,.55);}
+.bonusban .free{display:inline-block; background:var(--gold); color:var(--gold-ink); font-family:"Barlow Condensed",sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:1rem; padding:3px 12px; border-radius:999px; margin-bottom:10px;}
+.bonusban h2{color:#fff; font-size:1.9rem; line-height:1.05; margin:0 0 8px;}
+.bonusban p{color:#E6E9F7; margin:0 auto 16px; max-width:34ch;}
+.bonusban .bigbtn{display:block; background:var(--gold); color:var(--gold-ink); text-decoration:none; font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.03em; font-size:1.35rem; padding:15px 12px; border-radius:8px;}
+.bonusban .bigbtn:hover,.bonusban .bigbtn:focus-visible{background:#fff; outline:3px solid var(--gold);}
+
+.save-note{font-size:.84rem; color:var(--muted,#9aa3b8); border-left:3px solid var(--gold,#f5c518); padding:.2rem 0 .2rem .8rem; margin-top:1.1rem;}
+.resume-box{margin:1.5rem 0 1.75rem; border:1.5px solid var(--gold,#f5c518); border-radius:10px; padding:1.1rem 1.25rem; background:var(--navy-2,#16244d);}
+.resume-box h3{font-size:1rem; margin:0 0 .35rem;}
+.resume-box p{margin:0; font-size:.9rem; color:var(--muted,#9aa3b8); line-height:1.5;}
+.resume-actions{display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1rem;}
+.resume-actions .btn{flex:1; min-width:150px; justify-content:center;}
+.saved-flag{color:var(--correct,#2ea043);}
+.skip-flag{color:var(--gold,#f5c518); font-weight:700;}
+#skip-notice{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; justify-content:space-between; margin-top:1.25rem; padding:.8rem 1rem; border:1.5px solid var(--gold,#f5c518); border-radius:10px; background:var(--navy-2,#16244d); font-size:.9rem;}
+#skip-notice button{font:inherit; font-size:.8rem; cursor:pointer; border-radius:999px; padding:.4rem .9rem; border:1.5px solid var(--gold,#f5c518); background:transparent; color:var(--gold,#f5c518);}
+.qmodal-bg{position:fixed; top:0; right:0; bottom:0; left:0; z-index:100; background:rgba(5,10,25,.72); display:flex; align-items:center; justify-content:center; padding:1rem;}
+.qmodal{max-width:420px; width:100%; background:var(--navy-2,#16244d); border:1.5px solid var(--gold,#f5c518); border-radius:12px; padding:1.4rem;}
+.qmodal h3{margin:0 0 .5rem; font-size:1.05rem;}
+.qmodal p{margin:0; color:var(--muted,#9aa3b8); line-height:1.55; font-size:.93rem;}
+.qmodal-actions{display:flex; flex-direction:column; gap:.6rem; margin-top:1.2rem;}
+.qmodal-actions .btn{justify-content:center;}
+.review-bar{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-top:1.4rem;}
+.review-bar .lbl{font-size:.8rem; color:var(--muted,#9aa3b8); margin-right:.2rem;}
+.review-bar button{font:inherit; font-size:.8rem; cursor:pointer; background:var(--navy,#0f1e45); color:inherit; border:1.5px solid var(--line,#2b3a63); border-radius:999px; padding:.45rem .95rem;}
+.review-bar button.on{border-color:var(--gold,#f5c518); color:var(--gold,#f5c518);}
+.expl{margin-top:1.1rem; border-top:1px dashed var(--line,#2b3a63); padding-top:.95rem;}
+.expl-head{display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center; font-size:.85rem;}
+.expl-badge{font-weight:700; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; padding:.2rem .6rem; border-radius:999px; border:1.5px solid currentColor;}
+.expl-badge.ok{color:var(--correct,#2ea043);}
+.expl-badge.bad{color:var(--incorrect,#f85149);}
+.expl-badge.skip{color:var(--muted,#9aa3b8);}
+.expl-body{margin-top:.6rem; font-size:.93rem; line-height:1.65; white-space:pre-wrap;}
+
+.quiz-head{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:1.25rem;}
+.progress{font-family:'Oswald',sans-serif; font-size:.8rem; color:var(--muted);}
+.qcard{border:1px solid var(--line); border-radius:10px; padding:1.4rem; margin-top:1.25rem; background:var(--navy-2);}
+.qn{font-family:'Oswald',sans-serif; font-size:.68rem; color:var(--muted-2); display:flex; justify-content:space-between; letter-spacing:.04em; text-transform:uppercase;}
+.qtext{margin-top:.6rem; font-size:1rem; line-height:1.6; white-space:pre-wrap;}
+.domain-pill{display:inline-block; font-family:'Oswald',sans-serif; font-size:.62rem; letter-spacing:.04em; text-transform:uppercase; background:var(--navy); border:1px solid var(--line); padding:.2rem .55rem; border-radius:3px; color:var(--gold);}
+.opts{display:flex; flex-direction:column; gap:.55rem; margin-top:1.1rem;}
+.opt{display:flex; gap:.7rem; align-items:flex-start; border:1.5px solid var(--line); border-radius:8px; padding:.65rem .8rem; font-size:.93rem; line-height:1.5; background:var(--navy);}
+.opt input{margin-top:.25rem;} .letter{font-family:'Oswald',sans-serif; font-weight:700; color:var(--gold);}
+.opt.correct{border-color:var(--correct); background:var(--correct-soft);}
+.opt.wrong{border-color:var(--incorrect); background:var(--incorrect-soft);}
+.quiz-actions{display:flex; justify-content:center; margin-top:2rem; gap:.75rem;}
+.score-panel{border:1px solid var(--line); border-radius:10px; padding:1.5rem; background:var(--navy-2); margin-top:1.25rem;}
+.score-big{font-family:'Anton',sans-serif; font-size:2.2rem; color:var(--gold);}
+.domain-bars{display:flex; flex-direction:column; gap:.55rem; margin-top:1.25rem;}
+.dbar-row{display:grid; grid-template-columns:minmax(110px,170px) 1fr 3.2rem; gap:.6rem; align-items:center; font-size:.82rem;}
+.dbar-track{height:8px; background:var(--navy); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+.dbar-fill{height:100%; background:var(--correct);}
+.dname{color:var(--muted);} .dpct{font-family:'Oswald',sans-serif; text-align:right; color:var(--muted-2);}
+
+.briefing{padding-top:1.5rem;}
+.briefing h1{font-size:1.5rem; font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:700;}
+.briefing p{color:var(--muted); font-size:.96rem; line-height:1.65; margin-top:1rem;}
+.briefing ul{color:var(--muted); font-size:.94rem; line-height:1.8; margin:1.1rem 0 0; padding-left:1.3rem;}
+.briefing ul li::marker{color:var(--gold);}
+.check-gate{display:flex; gap:.75rem; align-items:flex-start; margin-top:1.75rem; background:var(--navy-2); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.25rem;}
+.check-gate input{margin-top:.2rem; width:1.05rem; height:1.05rem; accent-color:var(--gold); flex-shrink:0;}
+.check-gate label{font-size:.93rem; line-height:1.5;}
+#btn-start-test{margin-top:1.5rem; width:100%; justify-content:center; opacity:.4; pointer-events:none;}
+#btn-start-test.enabled{opacity:1; pointer-events:auto;}
+.section-nav{display:flex; justify-content:space-between; align-items:center; margin-top:1.75rem; gap:.75rem; flex-wrap:wrap; row-gap:.75rem;}
+.section-nav .mid{font-family:'Oswald',sans-serif; font-size:.78rem; color:var(--muted); order:-1; width:100%; text-align:center;}
+.section-nav .btn{flex:1;}
+
+@media (max-width:480px){
+  .section-nav .btn{padding:.7rem .9rem; font-size:.7rem; white-space:normal; text-align:center;}
+  .qcard{padding:1.1rem;}
+  .briefing h1{font-size:1.25rem;}
+}
+
+.progress,.qn,.dpct,.section-nav .mid{font-family:"Barlow Condensed",sans-serif; letter-spacing:.03em;}
+.qcard,.score-panel,.check-gate{background:#fff; border:2px solid var(--line-strong);}
+.qtext{color:var(--ink);}
+.domain-pill{background:var(--navy); border-color:var(--navy); color:#fff; font-family:"Barlow Condensed",sans-serif;}
+.opt{background:var(--paper); border-color:var(--line-strong); color:var(--ink); cursor:pointer;}
+.opt:hover{border-color:var(--navy);}
+.letter{color:var(--navy); font-family:"Barlow Condensed",sans-serif;}
+.opt.correct{border-color:var(--correct); background:var(--correct-soft);}
+.opt.wrong{border-color:var(--incorrect); background:var(--incorrect-soft);}
+.score-big{font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:2.6rem; color:var(--navy);}
+.dbar-track{background:var(--paper); border-color:var(--line-strong);}
+.dname,.briefing p,.briefing ul{color:var(--muted);}
+.briefing h1{font-family:"Barlow Condensed",sans-serif; font-size:1.9rem; color:var(--ink);}
+.briefing ul li::marker{color:var(--brick);}
+.check-gate input{accent-color:var(--navy);}
+.check-gate label span{color:var(--brick) !important;}
+.resume-box,#skip-notice,.qmodal{background:#FBF1CF; border-color:var(--gold); color:var(--ink);}
+.resume-box p,.qmodal p{color:var(--muted);}
+.skip-flag,#skip-notice button,.review-bar button.on{color:var(--brick);}
+#skip-notice button{border-color:var(--brick);}
+.review-bar button{background:#fff; color:var(--navy); border-color:var(--line-strong);}
+.review-bar button.on{border-color:var(--brick);}
+.save-note{border-left-color:var(--gold); color:var(--muted);}
+.qmodal-bg{background:rgba(19,28,71,.55);}
+#quiz-wrapper .quiz-head .eyebrow,.score-panel .eyebrow{color:var(--gold-ink) !important; font-family:"Barlow Condensed",sans-serif !important; font-size:.85rem !important;}
+#quiz-wrapper h1{font-family:"Barlow Condensed",sans-serif !important; color:var(--ink);}
+.expl{border-top-color:var(--line-strong);}
+.expl-badge.ok{color:var(--correct);} .expl-badge.bad{color:var(--incorrect);}
+.shell.wide{max-width:780px;}
+</style>
+</head>
+<body>
+<div class="shell wide">
+
+  <div class="topbar">
+    <svg class="mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <rect width="30" height="30" rx="5" fill="#131C47"/>
+      <path d="M7 22L13 15L17 19L23 10" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 9.5H23.5V14.5" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand">ParaPathways Study Suite</span>
+    <span class="brand-sub">— Digital Companion</span>
+  </div>
+
+  <a href="./" class="back-link">← Back to Test Center</a>
+  <a href="../bonus/" style="display:block; background:var(--gold); color:var(--gold-ink); text-decoration:none; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.03em; text-align:center; padding:11px 12px; border-radius:8px; margin:6px 0 0;">★ Free bonus: ParaPathways High-Yield 100 · Get it →</a>
+<div class="briefing" id="briefing">
+  <h1>ParaPathways Online Simulation 4</h1>
+  <p>75 multiple-choice questions: Reading and Writing first, then Mathematics, in sections of 25. On the real test the two subtests are timed separately (85 minutes for Reading and Writing, 60 for Mathematics); here you can take your time.</p>
+  <p>Answers stay private until you submit. Then you see your score, your result by area, and the full explanation of every question.</p>
+  <ul>
+    <li>Set aside one quiet sitting, or come back later: your progress is saved.</li>
+    <li>No notes and no looking things up, so the result tells you where you really stand.</li>
+    <li>Answer every question. Blank answers count as incorrect.</li>
+  </ul>
+  <p class="save-note">Your progress is saved automatically on this device. If you close the page or it reloads, open this test again and choose <b>Resume</b>.</p>
+  <div class="check-gate">
+    <input type="checkbox" id="check-ready">
+    <label for="check-ready">I am ready to start the test under exam conditions. <span style="color:var(--gold);">*</span></label>
+  </div>
+  <button class="btn btn-gold" id="btn-start-test">Yes, start the test now</button>
+</div>
+<div id="quiz-wrapper" hidden>
+  <div class="quiz-head" style="margin-top:1rem;">
+    <div><div class="eyebrow" style="font-family:"Barlow Condensed",sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);">Self-hosted · full review with explanations after you submit</div><h1 style="font-size:1.4rem; font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; margin-top:.3rem;">Online Simulation 4</h1></div>
+    <span class="progress" id="quiz-progress"></span>
+  </div>
+  <div id="quiz-body"></div>
+  <div class="section-nav" id="section-nav">
+    <button class="btn btn-ghost" id="btn-prev">← Previous</button>
+    <span class="mid" id="section-progress"></span>
+    <button class="btn btn-gold" id="btn-next">Next Section →</button>
+  </div>
+  <div class="quiz-actions">
+    <button class="btn btn-ghost" id="btn-reset" style="display:none;">Restart</button>
+  </div>
+  <div id="score-area"></div>
+</div>
+
+  <footer>
+    <p>Not affiliated with, endorsed by, or sponsored by Educational Testing Service (ETS), the owner of the ParaPathways assessment.</p>
+    <p>© 2026 CLEAR Thinking Guides. All rights reserved.</p>
+  </footer>
+</div>
+<script>
+/* ---- Testo con sottolineatura: <u>..</u> si vede come sottolineato, tutto il resto resta testo ---- */
+const QuizText = {
+  fmt: function(t){
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/&lt;u&gt;/g, '<u>').replace(/&lt;\/u&gt;/g, '</u>');
+  }
+};
+
+/* ---- Domande non risposte: avviso al cambio sezione + conferma al Submit (la navigazione resta libera) ---- */
+const QuizSkips = (function(){
+  function clearNotice(){ const n = document.getElementById('skip-notice'); if(n) n.remove(); }
+  function notice(beforeEl, msg, btnLabel, onGo){
+    clearNotice();
+    const n = document.createElement('div');
+    n.id = 'skip-notice';
+    n.innerHTML = '<span></span><button type="button"></button>';
+    n.querySelector('span').textContent = msg;
+    const b = n.querySelector('button');
+    b.textContent = btnLabel;
+    b.addEventListener('click', function(){ clearNotice(); onGo(); });
+    beforeEl.parentNode.insertBefore(n, beforeEl);
+  }
+  function confirmSubmit(o){
+    const bg = document.createElement('div');
+    bg.className = 'qmodal-bg';
+    bg.innerHTML = '<div class="qmodal" role="dialog" aria-modal="true"><h3>Submit with unanswered questions?</h3><p>You have <b></b> unanswered. Unanswered questions count as incorrect.</p><div class="qmodal-actions"><button type="button" class="btn btn-gold" data-a="review">Go to the unanswered questions</button><button type="button" class="btn btn-ghost" data-a="submit">Submit anyway</button></div></div>';
+    bg.querySelector('b').textContent = o.count + (o.count === 1 ? ' question' : ' questions');
+    bg.addEventListener('click', function(ev){
+      if(ev.target === bg){ bg.remove(); return; }
+      const b = ev.target.closest('button'); if(!b) return;
+      bg.remove();
+      if(b.dataset.a === 'review') o.onReview(); else o.onSubmit();
+    });
+    document.body.appendChild(bg);
+    bg.querySelector('button').focus();
+  }
+  return {notice: notice, clearNotice: clearNotice, confirmSubmit: confirmSubmit};
+})();
+
+/* ---- Salvataggio automatico (localStorage, senza server) ---- */
+const QuizStore = (function(){
+  function make(key, questions){
+    const k = 'quizprogress:' + key;
+    // "versione" del test: se le domande cambiano (correzioni), un vecchio salvataggio non si riusa
+    const ver = questions.length + ':' + (questions[0] ? questions[0].q.length : 0) + ':' + questions.reduce(function(a, q){ return a + q.q.length + q.correct.charCodeAt(0); }, 0);
+    let ok = true;
+    try { localStorage.setItem(k + ':t', '1'); localStorage.removeItem(k + ':t'); } catch(e){ ok = false; }
+    return {
+      available: ok,
+      load: function(){
+        if(!ok) return null;
+        try {
+          const v = JSON.parse(localStorage.getItem(k));
+          if(!v || v.ver !== ver || !v.answers || !Object.keys(v.answers).length) return null;
+          return v;
+        } catch(e){ return null; }
+      },
+      save: function(state){
+        if(!ok) return;
+        try { localStorage.setItem(k, JSON.stringify({ver: ver, answers: state.answers, current: state.current, max: state.max, ts: Date.now()})); } catch(e){}
+      },
+      clear: function(){ if(!ok) return; try { localStorage.removeItem(k); } catch(e){} }
+    };
+  }
+  return {make: make};
+})();
+
+/* ---- Schermata di revisione: risposta data, risposta giusta, spiegazione completa ---- */
+const QuizReview = (function(){
+  function render(cards, questions, answers, anchor){
+    cards.forEach(function(card, i){
+      const q = questions[i];
+      const given = answers[q.n];
+      const state = !given ? 'skip' : (given === q.correct ? 'ok' : 'bad');
+      card.dataset.state = state;
+      const label = state === 'ok' ? 'Correct' : (state === 'bad' ? 'Incorrect' : 'Not answered');
+      const ex = document.createElement('div');
+      ex.className = 'expl';
+      ex.innerHTML = '<div class="expl-head"><span class="expl-badge ' + state + '">' + label + '</span>' +
+        '<span>' + (given ? 'Your answer: <b>' + given + '</b> &middot; ' : '') + 'Correct answer: <b>' + q.correct + '</b></span></div>' +
+        '<div class="expl-body"></div>';
+      ex.querySelector('.expl-body').textContent = q.e || '';
+      card.appendChild(ex);
+    });
+    const bar = document.createElement('div');
+    bar.className = 'review-bar';
+    bar.innerHTML = '<span class="lbl">Review:</span><button type="button" data-f="all" class="on">All questions</button><button type="button" data-f="miss">Missed or skipped only</button>';
+    bar.addEventListener('click', function(ev){
+      const b = ev.target.closest('button'); if(!b) return;
+      bar.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      cards.forEach(function(card){ card.hidden = (b.dataset.f === 'miss' && card.dataset.state === 'ok'); });
+    });
+    (anchor || document.getElementById('score-area')).appendChild(bar);
+  }
+  return {render: render};
+})();
+
+
+function runQuiz(questions, domainOrder, storeKey, sectionSize){
+  const SECTION_SIZE = sectionSize || 30;
+  const store = QuizStore.make(storeKey, questions);
+  const body = document.getElementById('quiz-body');
+  const answers = {};
+  const sections = [];
+  for(let i = 0; i < questions.length; i += SECTION_SIZE){ sections.push(questions.slice(i, i + SECTION_SIZE)); }
+  let current = 0;
+  let maxVisited = 0;
+  function persist(){ store.save({answers: answers, current: current, max: maxVisited}); }
+  function unansweredIn(idx){ return sections[idx].filter(function(q){ return !answers[q.n]; }); }
+  function totalUnanswered(){ return questions.filter(function(q){ return !answers[q.n]; }).length; }
+  function skippedCount(){ let n = 0; for(let s = 0; s < maxVisited; s++){ if(s !== current) n += unansweredIn(s).length; } return n; }  // saltati = vuote nelle sezioni lasciate indietro rispetto alla piu' avanzata raggiunta
+  function focusFirstUnanswered(idx){
+    const miss = unansweredIn(idx)[0]; if(!miss) return;
+    const card = document.querySelector('.qsection[data-index="' + idx + '"] .qcard:nth-child(' + (sections[idx].indexOf(miss) + 1) + ')');
+    if(card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function goToUnanswered(idx){ showSection(idx); setTimeout(function(){ focusFirstUnanswered(idx); }, 400); }
+  function leaveNotice(idx){
+    const m = unansweredIn(idx).length;
+    if(m > 0){ QuizSkips.notice(body, 'Section ' + (idx + 1) + ': ' + m + (m === 1 ? ' question' : ' questions') + ' not answered yet.', m === 1 ? 'Go back to it' : 'Go back to them', function(){ goToUnanswered(idx); }); }
+  }
+
+  sections.forEach(function(group, sIdx){
+    const sec = document.createElement('div');
+    sec.className = 'qsection';
+    sec.dataset.index = sIdx;
+    sec.hidden = sIdx !== 0;
+    group.forEach(function(q){
+      const card = document.createElement('div');
+      card.className = 'qcard';
+      card.innerHTML = '<div class="qn"><span>Question ' + q.n + ' / ' + questions.length + '</span><span class="domain-pill">' + (q.domain||'') + '</span></div><div class="qtext"></div><div class="opts"></div>';
+      card.querySelector('.qtext').innerHTML = QuizText.fmt(q.q);
+      const opts = card.querySelector('.opts');
+      ['a','b','c','d'].forEach(function(letter){
+        const label = document.createElement('label');
+        label.className = 'opt';
+        label.dataset.letter = letter.toUpperCase();
+        label.innerHTML = '<input type="radio" name="q' + q.n + '" value="' + letter.toUpperCase() + '"><span><span class="letter">' + letter.toUpperCase() + '.</span> <span class="opttext"></span></span>';
+        label.querySelector('.opttext').innerHTML = QuizText.fmt(q[letter]);
+        label.querySelector('input').addEventListener('change', function(){ answers[q.n] = letter.toUpperCase(); updateProgress(); persist(); });
+        opts.appendChild(label);
+      });
+      sec.appendChild(card);
+    });
+    body.appendChild(sec);
+  });
+
+  function updateProgress(){
+    const sk = skippedCount();
+    document.getElementById('quiz-progress').innerHTML = Object.keys(answers).length + ' / ' + questions.length + ' answered' + (sk ? ' · <span class="skip-flag">' + sk + ' skipped</span>' : '') + (store.available && Object.keys(answers).length ? ' · progress saved' : '');
+    document.getElementById('section-progress').textContent = 'Section ' + (current + 1) + ' of ' + sections.length;
+  }
+  function showSection(idx){
+    document.querySelectorAll('.qsection').forEach(function(s){ s.hidden = Number(s.dataset.index) !== idx; });
+    QuizSkips.clearNotice();
+    current = idx;
+    if(idx > maxVisited) maxVisited = idx;
+    persist();
+    document.getElementById('btn-prev').disabled = idx === 0;
+    document.getElementById('btn-next').textContent = (idx === sections.length - 1) ? 'Submit Test' : 'Next Section →';
+    updateProgress();
+    document.getElementById('quiz-wrapper').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.getElementById('btn-prev').addEventListener('click', function(){ if(current > 0){ const from = current; showSection(current - 1); leaveNotice(from); } });
+  document.getElementById('btn-next').addEventListener('click', function(){
+    if(current < sections.length - 1){ const from = current; showSection(current + 1); leaveNotice(from); return; }
+    const miss = totalUnanswered();
+    if(miss > 0){
+      QuizSkips.confirmSubmit({count: miss, onSubmit: finalizeQuiz, onReview: function(){
+        for(let s = 0; s < sections.length; s++){ if(unansweredIn(s).length){ goToUnanswered(s); return; } }
+      }});
+      return;
+    }
+    finalizeQuiz();
+  });
+  updateProgress();
+
+  function finalizeQuiz(){
+    store.clear();
+    QuizSkips.clearNotice();
+    let correct = 0;
+    const byDomain = {};
+    questions.forEach(function(q){
+      const given = answers[q.n];
+      const isCorrect = given === q.correct;
+      if(isCorrect) correct++;
+      const d = q.domain || 'Other';
+      byDomain[d] = byDomain[d] || {correct:0,total:0};
+      byDomain[d].total++;
+      if(isCorrect) byDomain[d].correct++;
+    });
+    document.querySelectorAll('.qsection').forEach(function(s){ s.hidden = false; });
+    document.querySelectorAll('.qcard').forEach(function(card, i){
+      const q = questions[i];
+      const given = answers[q.n];
+      card.querySelectorAll('.opt').forEach(function(opt){
+        opt.querySelector('input').disabled = true;
+        if(opt.dataset.letter === q.correct) opt.classList.add('correct');
+        else if(opt.dataset.letter === given) opt.classList.add('wrong');
+      });
+    });
+    const pct = Math.round((correct/questions.length)*100);
+    const scoreArea = document.getElementById('score-area');
+    let bars = '';
+    domainOrder.filter(function(d){return byDomain[d];}).forEach(function(d){
+      const s = byDomain[d];
+      const p = Math.round((s.correct/s.total)*100);
+      bars += '<div class="dbar-row"><span class="dname">' + d + '</span><div class="dbar-track"><div class="dbar-fill" style="width:' + p + '%"></div></div><span class="dpct">' + s.correct + '/' + s.total + '</span></div>';
+    });
+    scoreArea.innerHTML = '<div class="score-panel"><div class="eyebrow" style="font-family:\'Oswald\',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);">Your result — review every question below</div><div class="score-big">' + correct + ' / ' + questions.length + ' <span style="font-size:1.05rem; color:var(--muted); font-family:\'Karla\',sans-serif; font-weight:500;">(' + pct + '%)</span></div><div class="domain-bars">' + bars + '</div></div>';
+    document.getElementById('section-nav').style.display = 'none';
+    document.getElementById('btn-reset').style.display = 'inline-flex';
+    QuizReview.render(Array.from(document.querySelectorAll('.qcard')), questions, answers, scoreArea);
+    body.parentNode.insertBefore(scoreArea, body);
+    scoreArea.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.getElementById('btn-reset').addEventListener('click', function(){ window.location.reload(); });
+
+  const checkGate = document.getElementById('check-ready');
+  const startBtn = document.getElementById('btn-start-test');
+  checkGate.addEventListener('change', function(){ startBtn.classList.toggle('enabled', checkGate.checked); });
+  startBtn.addEventListener('click', function(){
+    if(!checkGate.checked) return;
+    document.getElementById('briefing').hidden = true;
+    document.getElementById('quiz-wrapper').hidden = false;
+    document.getElementById('quiz-wrapper').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // Riapertura con un test iniziato: si riparte da dove era (2026-11-14)
+  const saved = store.load();
+  if(saved){
+    const n = Object.keys(saved.answers).length;
+    const box = document.createElement('div');
+    box.className = 'resume-box';
+    box.innerHTML = '<h3>You have a test in progress</h3><p>' + n + ' of ' + questions.length + ' questions answered. Pick up exactly where you left off, or start this test over.</p><div class="resume-actions"><button type="button" class="btn btn-gold" id="btn-resume">Resume where I left off</button><button type="button" class="btn btn-ghost" id="btn-startover">Start over</button></div>';
+    const briefing = document.getElementById('briefing');
+    briefing.insertBefore(box, briefing.firstChild);  // in cima: chi torna da telefono lo vede subito
+    document.getElementById('btn-resume').addEventListener('click', function(){
+      Object.keys(saved.answers).forEach(function(num){
+        const L = saved.answers[num];
+        answers[num] = L;
+        const inp = document.querySelector('input[name="q' + num + '"][value="' + L + '"]');
+        if(inp) inp.checked = true;
+      });
+      briefing.hidden = true;
+      document.getElementById('quiz-wrapper').hidden = false;
+      maxVisited = Math.min(Math.max(saved.max || 0, saved.current || 0), sections.length - 1);
+      showSection(Math.min(saved.current || 0, sections.length - 1));
+    });
+    document.getElementById('btn-startover').addEventListener('click', function(){ store.clear(); box.remove(); });
+  }
+}
+
+runQuiz([{"n": 1, "q": "Read the passage.\n\n\"Many cities now plant trees along busy streets. The trees give shade that cools sidewalks in summer. Their leaves trap dust from the air, and their roots soak up rainwater that might otherwise flood the roads.\"\n\nWhat is the main idea?", "correct": "C", "domain": "Reading", "e": "Why C is correct: The passage lists shade, cleaner air, and less flooding, all benefits of city trees.\n\nWhy the others are wrong:\nA. The passage does not say roots damage sidewalks.\nB. Flooding is one problem the roots help reduce, not the topic.\nD. Heat and dust are problems the trees help with; they are not the main point.", "a": "Tree roots can damage sidewalks over time.", "b": "Rainwater causes most of the flooding on roads.", "c": "Trees planted in cities bring several benefits.", "d": "City streets are often hot and dusty in summer."}, {"n": 2, "q": "Read the passage.\n\n\"Jordan opened the oven door, and a cloud of black smoke poured out. He quickly turned off the oven and opened every window in the kitchen.\"\n\nWhat most likely happened?", "correct": "D", "domain": "Reading", "e": "Why D is correct: Black smoke from the oven and opening the windows point to burned food.\n\nWhy the others are wrong:\nA. He turns the oven off, which means it had been on.\nB. A perfect cake would not produce black smoke.\nC. Nothing suggests the age of the oven.", "a": "Jordan forgot to turn on the oven.", "b": "Jordan baked a perfect cake.", "c": "The oven was brand new.", "d": "The food in the oven burned."}, {"n": 3, "q": "A pamphlet lists the hours of the town pool, the cost of a season pass, and the rules for swimmers. Why was the pamphlet written?", "correct": "C", "domain": "Reading", "e": "Why C is correct: Hours, prices, and rules are practical information meant to inform.\n\nWhy the others are wrong:\nA. The pamphlet gives information; it does not argue for swimming lessons.\nB. A list of facts and rules is not a story.\nD. Nothing in the pamphlet is about the town's history.", "a": "To persuade readers to learn to swim", "b": "To entertain readers with a summer story", "c": "To inform readers about using the town pool", "d": "To describe the history of the town"}, {"n": 4, "q": "Read the sentence.\n\n\"After the long hike, the thirsty campers were elated to find a cool, clear stream, and they cheered loudly.\"\n\nWhat does elated mean?", "correct": "C", "domain": "Reading", "e": "Why C is correct: Cheering loudly after finding water shows the campers were very happy.\n\nWhy the others are wrong:\nA. Nothing in the sentence suggests fear.\nB. They may have been tired, but cheering shows joy at finding the stream.\nD. Cheering is not a sign of boredom.", "a": "Very scared", "b": "Very tired", "c": "Very happy", "d": "Very bored"}, {"n": 5, "q": "A line graph shows a plant's height each week: Week 1, 2 cm; Week 2, 4 cm; Week 3, 6 cm; Week 4, 8 cm. Which conclusion does the graph support?", "correct": "B", "domain": "Reading", "e": "Why B is correct: The height rises by 2 cm from each week to the next.\n\nWhy the others are wrong:\nA. The plant kept growing through Week 4.\nC. At the same rate it would be about 10 cm in Week 5, not 20.\nD. The growth was the same every week, 2 cm.", "a": "The plant stopped growing after Week 2.", "b": "The plant grew about 2 cm each week.", "c": "The plant will be 20 cm tall in Week 5.", "d": "The plant grew fastest in Week 4."}, {"n": 6, "q": "Which activity practices phonemic awareness without using any printed letters?", "correct": "C", "domain": "Reading", "e": "Why C is correct: Phonemic awareness is about hearing and working with sounds in spoken words, with no print needed.\n\nWhy the others are wrong:\nA. Copying letters is handwriting practice that uses print.\nB. Writing a sentence uses print and spelling.\nD. Reading sight words uses printed words.", "a": "Copying letters from the board", "b": "Writing a sentence in a journal", "c": "Clapping the sounds in a spoken word", "d": "Reading a list of sight words"}, {"n": 7, "q": "A student reads the word grab as gab. What is the student leaving out?", "correct": "C", "domain": "Reading", "e": "Why C is correct: Reading grab as gab drops the r, the second sound of the gr blend.\n\nWhy the others are wrong:\nA. Grab has no silent e.\nB. The student reads the final b correctly.\nD. The student reads the vowel a correctly.", "a": "The silent e", "b": "The final consonant", "c": "The r in the gr blend", "d": "The vowel"}, {"n": 8, "q": "A student reads, \"The big / brown dog / ran across / the yard,\" pausing in natural groups of words. Which fluency skill is the student showing?", "correct": "A", "domain": "Reading", "e": "Why A is correct: Reading in meaningful word groups is called phrasing, a part of fluency.\n\nWhy the others are wrong:\nB. Phonemic awareness deals with sounds in spoken words, not phrasing.\nC. The student is reading aloud, not spelling.\nD. The student is reading words in groups, not naming letters.", "a": "Phrasing", "b": "Phonemic awareness", "c": "Spelling", "d": "Letter naming"}, {"n": 9, "q": "In partner reading, a stronger reader and a developing reader take turns reading aloud and help each other. What is the main benefit of this activity?", "correct": "B", "domain": "Reading", "e": "Why B is correct: Partner reading increases oral reading practice with feedback, which builds fluency.\n\nWhy the others are wrong:\nA. Partner reading is not a spelling test.\nC. It adds practice; it does not replace instruction.\nD. Partners help each other with hard words rather than skipping them.", "a": "It is a way to test spelling.", "b": "It gives students more practice reading aloud with support.", "c": "It replaces all of the teacher's reading instruction during the school day.", "d": "It lets students skip difficult words."}, {"n": 10, "q": "Which word is the opposite of ancient?", "correct": "A", "domain": "Reading", "e": "Why A is correct: Ancient means very old, and modern means new or recent.\n\nWhy the others are wrong:\nB. Old means almost the same as ancient.\nC. Broken describes condition, not age.\nD. Large describes size, not age.", "a": "Modern", "b": "Old", "c": "Broken", "d": "Large"}, {"n": 11, "q": "A paraprofessional asks a student, \"Has anything like this ever happened to you?\" while reading a story. What type of connection is the student being asked to make?", "correct": "B", "domain": "Reading", "e": "Why B is correct: Relating the story to the student's own life is a text-to-self connection.\n\nWhy the others are wrong:\nA. Text-to-world connects the story to events in the wider world.\nC. The question clearly asks for a connection.\nD. Text-to-text connects one book to another book.", "a": "Text-to-world", "b": "Text-to-self", "c": "No connection", "d": "Text-to-text"}, {"n": 12, "q": "Read the paragraph.\n\n\"Recycling paper saves trees. It also uses less water and energy than making new paper. For these reasons, recycling paper is good for the environment.\"\n\nWhich sentence is a supporting detail?", "correct": "C", "domain": "Reading", "e": "Why C is correct: Saving water and energy is one of the reasons that support the main idea.\n\nWhy the others are wrong:\nA. This idea is not stated anywhere in the paragraph.\nB. Factories are not mentioned in the paragraph.\nD. This is the main idea the details support.", "a": "Paper can be recycled many times.", "b": "Paper is made in factories.", "c": "It also uses less water and energy than making new paper.", "d": "Recycling paper is good for the environment."}, {"n": 13, "q": "Read the passage.\n\n\"Because the bridge was being repaired, the school bus took a longer road, and students arrived 20 minutes late.\"\n\nWhat was the effect of the bridge repair?", "correct": "A", "domain": "Reading", "e": "Why A is correct: The repair forced a longer route, which made students late.\n\nWhy the others are wrong:\nB. A new bus is not mentioned.\nC. School did not close; students just arrived late.\nD. The passage does not say how the bridge was changed.", "a": "Students arrived at school late.", "b": "The bus driver got a new bus.", "c": "The school closed for the day.", "d": "The bridge was made wider."}, {"n": 14, "q": "Read the passage.\n\n\"Anna walked into the gym. She hoped the coach would pick her for the team.\"\n\nFrom which point of view is the passage told?", "correct": "B", "domain": "Reading", "e": "Why B is correct: The narrator uses she and her and is not part of the story.\n\nWhy the others are wrong:\nA. Second person would use you.\nC. First person would use I.\nD. Every narrative has a point of view.", "a": "Second person", "b": "Third person", "c": "First person", "d": "No point of view"}, {"n": 15, "q": "Read the passage.\n\n\"Dark clouds rolled across the sky. The wind grew stronger, and thunder rumbled in the distance.\"\n\nWhat is most likely to happen next?", "correct": "B", "domain": "Reading", "e": "Why B is correct: Dark clouds, strong wind, and thunder are signs of a coming storm.\n\nWhy the others are wrong:\nA. The wind is getting stronger, not stopping.\nC. Nothing in the passage suggests snow.\nD. The clues point to a storm, not sunshine.", "a": "The wind will stop completely.", "b": "A storm will begin.", "c": "Snow will fall in summer.", "d": "The sun will come out."}, {"n": 16, "q": "Read the sentence.\n\n\"The fragile vase broke into pieces when it slipped off the shelf.\"\n\nWhat does fragile mean?", "correct": "D", "domain": "Reading", "e": "Why D is correct: The vase breaks into pieces after a short fall, which shows it breaks easily.\n\nWhy the others are wrong:\nA. The sentence does not mention the vase's age.\nB. A heavy object does not necessarily break easily.\nC. Color has nothing to do with breaking.", "a": "Very old", "b": "Heavy", "c": "Brightly colored", "d": "Easily broken"}, {"n": 17, "q": "How many phonemes, or individual sounds, are in the word shop?", "correct": "B", "domain": "Reading", "e": "Why B is correct: Shop has three sounds: /sh/ /o/ /p/. The letters sh make one sound.\n\nWhy the others are wrong:\nA. Shop has more than one sound.\nC. Shop has four letters but only three sounds, because sh is one sound.\nD. Two would leave out a sound.", "a": "One", "b": "Three", "c": "Four", "d": "Two"}, {"n": 18, "q": "In which word does the letter c make the /s/ sound?", "correct": "D", "domain": "Reading", "e": "Why D is correct: When c comes before i, e, or y, it usually makes the soft /s/ sound, as in city.\n\nWhy the others are wrong:\nA. In coat, c comes before o and makes the /k/ sound.\nB. In cup, c comes before u and makes the /k/ sound.\nC. In cat, c comes before a and makes the hard /k/ sound.", "a": "Coat", "b": "Cup", "c": "Cat", "d": "City"}, {"n": 19, "q": "An article about animals has the headings \"Habitat,\" \"Diet,\" and \"Life Cycle.\" How do the headings help the reader?", "correct": "A", "domain": "Reading", "e": "Why A is correct: Headings name the topic of each section so readers can find information.\n\nWhy the others are wrong:\nB. Headings do not show length.\nC. Word meanings are found in a glossary.\nD. The author's name is in a byline, not in the headings.", "a": "They tell what each section is about.", "b": "They show how long the article is.", "c": "They list the meanings of difficult words.", "d": "They show who wrote the article."}, {"n": 20, "q": "Which sentence is an opinion?", "correct": "C", "domain": "Reading", "e": "Why C is correct: 'Most interesting' is a personal judgment that cannot be proven.\n\nWhy the others are wrong:\nA. Whale migration is a documented fact.\nB. Ocean water containing salt can be tested and proven.\nD. The size of the Pacific can be measured and checked.", "a": "Some whales migrate thousands of miles.", "b": "Oceans contain salt water.", "c": "Whales are the most interesting ocean animals.", "d": "The Pacific Ocean is the largest ocean on Earth."}, {"n": 21, "q": "A schedule shows: Math 9:00, Reading 10:00, Recess 11:00, Lunch 11:30. What happens right after recess?", "correct": "D", "domain": "Reading", "e": "Why D is correct: Lunch at 11:30 comes right after recess at 11:00.\n\nWhy the others are wrong:\nA. Art is not on the schedule.\nB. Math is at 9:00, the first activity.\nC. Reading is at 10:00, before recess.", "a": "Art", "b": "Math", "c": "Reading", "d": "Lunch"}, {"n": 22, "q": "A student says, \"I don't understand this part.\" Which response from a paraprofessional best helps the student clarify meaning?", "correct": "A", "domain": "Reading", "e": "Why A is correct: Rereading and looking for clues teaches the student a strategy for fixing confusion.\n\nWhy the others are wrong:\nB. Skipping leaves the confusion unresolved.\nC. Moving ahead without understanding makes the confusion worse.\nD. This discourages the student and offers no help.", "a": "\"Let's reread this part together and look for clue words.\"", "b": "\"Just skip it.\"", "c": "\"Read the next chapter instead.\"", "d": "\"You should already know this part, so try to remember what we read yesterday.\""}, {"n": 23, "q": "Read the passage.\n\n\"The ant worked all summer gathering food. The grasshopper played and sang. When winter came, the ant had plenty to eat, but the grasshopper was hungry.\"\n\nWhat is the theme?", "correct": "A", "domain": "Reading", "e": "Why A is correct: The ant's planning pays off in winter, which teaches the value of preparing ahead.\n\nWhy the others are wrong:\nB. The story does not describe a friendship.\nC. Winter is the setting of the ending, not the lesson.\nD. The grasshopper's fun leads to hunger, so the story does not praise singing over work.", "a": "It is important to prepare for the future.", "b": "Ants and grasshoppers are friends.", "c": "Winter is the coldest season.", "d": "Singing is more fun than working."}, {"n": 24, "q": "Read the sentence.\n\n\"The light box was easy to carry up the stairs.\"\n\nWhat does light mean here?", "correct": "A", "domain": "Reading", "e": "Why A is correct: A box that is easy to carry is not heavy.\n\nWhy the others are wrong:\nB. Here light describes the box; it is not a lamp.\nC. Color does not affect how easy a box is to carry.\nD. Brightness does not make a box easy to carry.", "a": "Not heavy", "b": "A lamp", "c": "Pale in color", "d": "Bright"}, {"n": 25, "q": "Read the passage.\n\n\"Join the Green Club today! Together we can clean up our parks, plant flowers, and make our school a better place.\"\n\nWhat is the author trying to do?", "correct": "D", "domain": "Reading", "e": "Why D is correct: 'Join the Green Club today!' is a direct call to action meant to persuade.\n\nWhy the others are wrong:\nA. Flowers are mentioned, but the passage does not explain how they grow.\nB. The school building is not described.\nC. There are no characters or plot.", "a": "Explain how flowers grow", "b": "Describe the school building", "c": "Tell a story about a park", "d": "Persuade readers to join a club"}, {"n": 26, "q": "Read the passage.\n\n\"Maria lost her library book. She searched her room, her backpack, and the car. Finally, she found it under her bed and returned it on time.\"\n\nWhich is the best summary?", "correct": "D", "domain": "Reading", "e": "Why D is correct: It covers the problem, the search, and the solution in one sentence.\n\nWhy the others are wrong:\nA. The passage does not say whether she likes the library.\nB. This is a small detail.\nC. This is a small detail.", "a": "Maria likes going to the library after school to borrow books with her friends.", "b": "Maria's bed is in her room.", "c": "Maria has a backpack.", "d": "Maria lost her library book, searched for it, and found it in time to return it."}, {"n": 27, "q": "The root graph means write. What does autograph mean?", "correct": "B", "domain": "Reading", "e": "Why B is correct: Auto- means self and graph means write, so an autograph is a person's own written name.\n\nWhy the others are wrong:\nA. Graph means write, not speak.\nC. A map is not something written by oneself.\nD. Auto here means self, not car.", "a": "A spoken message", "b": "A person's own signature", "c": "A type of map", "d": "A picture of a car"}, {"n": 28, "q": "Which sentence is correct?", "correct": "C", "domain": "Writing", "e": "Why C is correct: With neither...nor, the verb agrees with the closer subject, dogs, which is plural.\n\nWhy the others are wrong:\nA. Be is not the correct form for this sentence.\nB. Was is singular and does not agree with dogs.\nD. Is is singular, but the closer subject, dogs, is plural.", "a": "Neither the cat nor the dogs be hungry.", "b": "Neither the cat nor the dogs was hungry.", "c": "Neither the cat nor the dogs are hungry.", "d": "Neither the cat nor the dogs is hungry."}, {"n": 29, "q": "Which sentence uses capital letters correctly?", "correct": "B", "domain": "Writing", "e": "Why B is correct: The city and the full name of the lake are proper nouns; aunt is a common noun here.\n\nWhy the others are wrong:\nA. The first word and the lake's name must be capitalized.\nC. Chicago and Lake must be capitalized.\nD. Aunt is not a name here, so it should be lowercase.", "a": "my aunt lives in Chicago near lake michigan.", "b": "My aunt lives in Chicago near Lake Michigan.", "c": "My aunt lives in chicago near lake Michigan.", "d": "My Aunt lives in Chicago near Lake Michigan."}, {"n": 30, "q": "Which sentence uses a comma correctly?", "correct": "D", "domain": "Writing", "e": "Why D is correct: When you speak directly to someone, commas set off the person's name.\n\nWhy the others are wrong:\nA. A comma is also needed before the name.\nB. The comma after thank splits the phrase thank you.\nC. The name needs commas because the speaker is addressing Mr. Lee.", "a": "Thank you Mr. Lee, for your help.", "b": "Thank, you Mr. Lee for your help.", "c": "Thank you Mr. Lee for your help.", "d": "Thank you, Mr. Lee, for your help."}, {"n": 31, "q": "Which sentence is a comma splice?", "correct": "A", "domain": "Writing", "e": "Why A is correct: Two complete sentences joined by only a comma make a comma splice.\n\nWhy the others are wrong:\nB. An introductory clause followed by a comma is correct.\nC. Two verbs joined by and with no comma are correct.\nD. A comma with and correctly joins two sentences.", "a": "We packed our bags, we left early.", "b": "After we packed our bags, we left early.", "c": "We packed our bags and left early.", "d": "We packed our bags, and we left early."}, {"n": 32, "q": "Which sentence uses the correct past-tense verb?", "correct": "B", "domain": "Writing", "e": "Why B is correct: Ran is the irregular past tense of run.\n\nWhy the others are wrong:\nA. Running needs a helping verb and does not show past tense here.\nC. Run is present tense and does not match yesterday.\nD. Runned is not a word; run does not add -ed.", "a": "Yesterday I running to the store.", "b": "Yesterday I ran to the store.", "c": "Yesterday I run to the store.", "d": "Yesterday I runned to the store."}, {"n": 33, "q": "Which revision makes the pronoun clear?\n\n\"When Ella talked to Grace, she was upset.\"", "correct": "B", "domain": "Writing", "e": "Why B is correct: Naming Ella removes the confusion about who was upset.\n\nWhy the others are wrong:\nA. Using only pronouns makes the meaning even less clear.\nC. She could still mean either girl.\nD. This is ungrammatical and still confusing.", "a": "When she talked to her, she was upset.", "b": "When Ella talked to Grace, Ella was upset.", "c": "When Ella talked to Grace, she was upset about it.", "d": "When Ella talked, Grace she was upset."}, {"n": 34, "q": "Which sentence correctly shows that the toys belong to more than one child?", "correct": "B", "domain": "Writing", "e": "Why B is correct: Children is already plural, so the possessive adds 's: children's.\n\nWhy the others are wrong:\nA. Children has no s to put an apostrophe after.\nC. Child's shows one child, not more than one.\nD. A possessive needs an apostrophe.", "a": "The childrens' toys were on the floor.", "b": "The children's toys were on the floor.", "c": "The child's toys were on the floor.", "d": "The childrens toys were on the floor."}, {"n": 35, "q": "A student is writing about how to care for a goldfish. Which sentence is the best topic sentence?", "correct": "B", "domain": "Writing", "e": "Why B is correct: It introduces the topic and tells the reader that steps will follow.\n\nWhy the others are wrong:\nA. This statement is unrelated to the topic.\nC. Color is a detail, not the topic of caring for a goldfish.\nD. A friend's cat is off topic.", "a": "Water is wet.", "b": "Taking care of a goldfish takes a few simple steps.", "c": "Goldfish are usually orange and can grow bigger than most people expect.", "d": "My friend has a cat."}, {"n": 36, "q": "Read the paragraph.\n\n\"(1) Our class went on a field trip to the zoo. (2) We saw lions, giraffes, and penguins. (3) My uncle drives a red truck. (4) The zookeeper showed us how the animals are fed.\"\n\nWhich sentence should be removed?", "correct": "A", "domain": "Writing", "e": "Why A is correct: The uncle's truck has nothing to do with the zoo trip.\n\nWhy the others are wrong:\nB. Sentence 1 introduces the topic of the field trip.\nC. Sentence 4 tells what happened during the trip.\nD. Sentence 2 describes what the class saw at the zoo.", "a": "Sentence 3", "b": "Sentence 1", "c": "Sentence 4", "d": "Sentence 2"}, {"n": 37, "q": "Which word best completes the sentence?\n\n\"The road was icy. ______, school started two hours late.\"", "correct": "A", "domain": "Writing", "e": "Why A is correct: As a result shows that the late start was caused by the icy road.\n\nWhy the others are wrong:\nB. Meanwhile shows something happening at the same time.\nC. On the other hand introduces a contrast.\nD. For instance introduces an example.", "a": "As a result", "b": "Meanwhile", "c": "On the other hand", "d": "For instance"}, {"n": 38, "q": "A student is writing about life during a historical event. Which is a primary source?", "correct": "D", "domain": "Writing", "e": "Why D is correct: A diary by someone who was there is a firsthand, primary source.\n\nWhy the others are wrong:\nA. A textbook summarizes events and is a secondary source.\nB. A later movie is a retelling, not a firsthand account.\nC. An encyclopedia article written later is a secondary source.", "a": "A textbook chapter about the event", "b": "A movie made decades afterward", "c": "An encyclopedia article written years later", "d": "A diary written by someone who lived through the event"}, {"n": 39, "q": "Why do writers include a list of sources at the end of a research report?", "correct": "A", "domain": "Writing", "e": "Why A is correct: A source list credits other writers and allows readers to check the information.\n\nWhy the others are wrong:\nB. A source list does not replace a conclusion.\nC. Length is not the purpose of a source list.\nD. Sources are the ones used for the research, not personal favorites.", "a": "To show readers where the information came from", "b": "To replace the conclusion", "c": "To make the report longer", "d": "To list the writer's favorite books"}, {"n": 40, "q": "During which stage of writing does a student focus mainly on getting ideas down in sentences, without worrying about mistakes?", "correct": "D", "domain": "Writing", "e": "Why D is correct: Drafting is about writing ideas in sentences; errors are fixed later.\n\nWhy the others are wrong:\nA. Editing is when mistakes are fixed.\nB. Prewriting is planning and brainstorming before writing sentences.\nC. Publishing is sharing the finished work.", "a": "Editing", "b": "Prewriting", "c": "Publishing", "d": "Drafting"}, {"n": 41, "q": "A student is planning a compare-and-contrast essay about cats and dogs. Which graphic organizer is the best choice?", "correct": "D", "domain": "Writing", "e": "Why D is correct: A Venn diagram shows differences in the outer parts and similarities in the overlap.\n\nWhy the others are wrong:\nA. A word search is a puzzle, not a planning tool.\nB. A flow chart shows steps in a process.\nC. A timeline shows events in time order.", "a": "A word search", "b": "A flow chart of steps", "c": "A timeline", "d": "A Venn diagram"}, {"n": 42, "q": "A student's paragraph starts every sentence with \"The dog.\" Which revision tip would help most?", "correct": "C", "domain": "Writing", "e": "Why C is correct: Varying sentence beginnings makes writing smoother and more engaging.\n\nWhy the others are wrong:\nA. Repeating the same opening makes writing dull.\nB. Length is not the issue; the repeated openings are.\nD. Adjectives add detail and are not the problem.", "a": "Use the same beginning so the paragraph is consistent", "b": "Make every sentence shorter", "c": "Vary how sentences begin to keep the reader interested", "d": "Remove all the adjectives"}, {"n": 43, "q": "Which choice best combines the sentences?\n\n\"The museum was crowded. We still enjoyed the exhibits.\"", "correct": "B", "domain": "Writing", "e": "Why B is correct: Although shows the contrast between the crowd and enjoying the visit.\n\nWhy the others are wrong:\nA. The comma is placed after and instead of before it, and and does not show the contrast.\nC. So signals a result, but enjoying the visit was not caused by the crowd.\nD. This is a comma splice.", "a": "The museum was crowded and, we still enjoyed the exhibits.", "b": "Although the museum was crowded, we still enjoyed the exhibits.", "c": "The museum was crowded so we still enjoyed the exhibits.", "d": "The museum was crowded, we still enjoyed the exhibits."}, {"n": 44, "q": "A paragraph explains why students should get enough sleep. Which sentence is the best conclusion?", "correct": "D", "domain": "Writing", "e": "Why D is correct: It restates the main idea and sums up the benefits.\n\nWhy the others are wrong:\nA. A personal detail does not conclude the paragraph.\nB. Snoring is a new detail, not a conclusion.\nC. Pillow types are unrelated to the main idea.", "a": "My bed has blue sheets.", "b": "Some people snore loudly when they sleep, which can wake up others in the house.", "c": "Pillows can be soft or firm.", "d": "Getting enough sleep helps students stay healthy and learn better."}, {"n": 45, "q": "Which sentence has no spelling errors?", "correct": "B", "domain": "Writing", "e": "Why B is correct: Received and friend are both spelled correctly.\n\nWhy the others are wrong:\nA. Received and friend are both misspelled.\nC. Letter and friend are misspelled.\nD. Received is misspelled; the rule is i before e except after c.", "a": "We recieved a letter from our freind.", "b": "We received a letter from our friend.", "c": "We received a leter from our frend.", "d": "We recieved a letter from our friend."}, {"n": 46, "q": "A student can tell a story aloud but freezes when asked to write it. Which strategy should a paraprofessional try first?", "correct": "C", "domain": "Writing", "e": "Why C is correct: Telling the story first helps the student organize ideas before writing, building on what the student already does well.\n\nWhy the others are wrong:\nA. Writing for the student takes away the learning.\nB. Rushing adds pressure without giving any support.\nD. A lower grade does not teach a strategy.", "a": "Write the story for the student while the student tells it, so that the page gets filled", "b": "Tell the student to work faster", "c": "Have the student tell the story aloud first, then write it down sentence by sentence", "d": "Give the student a lower grade"}, {"n": 47, "q": "Which sentence uses its or it's correctly?", "correct": "B", "domain": "Writing", "e": "Why B is correct: It's means it is, and its, with no apostrophe, shows ownership.\n\nWhy the others are wrong:\nA. The second word shows ownership, so it should be its.\nC. The first word means it is, so it needs the apostrophe: it's.\nD. Both words are switched: the first needs it's and the second needs its.", "a": "It's going to rain, so the bird returned to it's nest.", "b": "It's going to rain, so the bird returned to its nest.", "c": "Its going to rain, so the bird returned to its nest.", "d": "Its going to rain, so the bird returned to it's nest."}, {"n": 48, "q": "What is the value of (−6) × (−4)?", "correct": "C", "domain": "Numbers and Operations", "e": "Why C is correct: A negative times a negative is positive: 6 × 4 = 24.\n\nWhy the others are wrong:\nA. 10 adds the sizes and ignores the operation.\nB. −10 adds the numbers instead of multiplying them.\nD. −24 gives the product the wrong sign; two negatives make a positive.", "a": "10", "b": "−10", "c": "24", "d": "−24"}, {"n": 49, "q": "What is the value of (15 − 3) ÷ 4 × 2?", "correct": "A", "domain": "Numbers and Operations", "e": "Why A is correct: Parentheses first: 12. Then divide and multiply left to right: 12 ÷ 4 = 3, and 3 × 2 = 6.\n\nWhy the others are wrong:\nB. 3 stops after the division and forgets to multiply by 2.\nC. 1.5 multiplies 4 × 2 first and divides 12 by 8, but division and multiplication go left to right.\nD. 24 multiplies 12 by 2 and ignores the division.", "a": "6", "b": "3", "c": "1.5", "d": "24"}, {"n": 50, "q": "A family's dinner costs $60. They leave an 18% tip. How much is the tip?", "correct": "B", "domain": "Numbers and Operations", "e": "Why B is correct: 18% of $60 = 0.18 × 60 = $10.80.\n\nWhy the others are wrong:\nA. $1.08 moves the decimal point one place too far.\nC. $18.00 treats the percent as a dollar amount.\nD. $78.00 adds $18 to the bill.", "a": "$1.08", "b": "$10.80", "c": "$18.00", "d": "$78.00"}, {"n": 51, "q": "Which mixed number is equal to 17/4?", "correct": "C", "domain": "Numbers and Operations", "e": "Why C is correct: 17 ÷ 4 = 4 with remainder 1, so 17/4 = 4¼.\n\nWhy the others are wrong:\nA. 3¾ equals 15/4.\nB. 4¾ equals 19/4.\nD. 17¼ is far greater than 17/4.", "a": "3¾", "b": "4¾", "c": "4¼", "d": "17¼"}, {"n": 52, "q": "A runner's time was 12.6 seconds. Her next time was 11.85 seconds. How much faster was her second run?", "correct": "A", "domain": "Numbers and Operations", "e": "Why A is correct: Write 12.6 as 12.60, then 12.60 − 11.85 = 0.75 seconds.\n\nWhy the others are wrong:\nB. 0.85 is too large; 11.85 + 0.85 would be 12.70.\nC. 1.25 is too large; 11.85 + 1.25 would be 13.10.\nD. 24.45 adds the times instead of subtracting.", "a": "0.75 seconds", "b": "0.85 seconds", "c": "1.25 seconds", "d": "24.45 seconds"}, {"n": 53, "q": "Which list shows the numbers from least to greatest?", "correct": "A", "domain": "Numbers and Operations", "e": "Why A is correct: −7 is the farthest left on the number line, then −2, then 0, then 4.\n\nWhy the others are wrong:\nB. −7 is less than −2, so it must come first.\nC. This list goes from greatest to least.\nD. Negative numbers are less than 0, so they come before it.", "a": "−7, −2, 0, 4", "b": "−2, −7, 0, 4", "c": "4, 0, −2, −7", "d": "0, −2, −7, 4"}, {"n": 54, "q": "A number divided by 6 equals 7. Which equation represents this?", "correct": "C", "domain": "Numbers and Operations", "e": "Why C is correct: A number divided by 6 is n/6, and it equals 7.\n\nWhy the others are wrong:\nA. 6n means 6 times the number.\nB. 6/n divides 6 by the number, which reverses the order.\nD. n − 6 shows subtraction.", "a": "6n = 7", "b": "6/n = 7", "c": "n/6 = 7", "d": "n − 6 = 7"}, {"n": 55, "q": "Solve for n: 2(n + 4) = 18", "correct": "B", "domain": "Numbers and Operations", "e": "Why B is correct: Divide both sides by 2: n + 4 = 9. Subtract 4: n = 5.\n\nWhy the others are wrong:\nA. 14 subtracts 4 from 18 without first dividing by 2.\nC. 7 comes from distributing only to n: 2n + 4 = 18 gives 2n = 14.\nD. 9 is the value of n + 4, not n.", "a": "n = 14", "b": "n = 5", "c": "n = 7", "d": "n = 9"}, {"n": 56, "q": "A student finds 6 × 47 by thinking 6 × 40 + 6 × 7. Which property is the student using?", "correct": "C", "domain": "Numbers and Operations", "e": "Why C is correct: Breaking 47 into 40 + 7 and multiplying each part by 6 uses the distributive property.\n\nWhy the others are wrong:\nA. The identity property involves multiplying by 1.\nB. The commutative property changes the order of numbers.\nD. The associative property changes the grouping of three or more numbers.", "a": "Identity property", "b": "Commutative property", "c": "Distributive property", "d": "Associative property"}, {"n": 57, "q": "Simplify: 7y − 3 + 2y + 8", "correct": "D", "domain": "Numbers and Operations", "e": "Why D is correct: 7y + 2y = 9y and −3 + 8 = 5, so the result is 9y + 5.\n\nWhy the others are wrong:\nA. Numbers and y terms cannot be combined into one term.\nB. −3 + 8 is 5, not −11.\nC. 7y + 2y is 9y, not 5y.", "a": "14y", "b": "9y − 11", "c": "5y + 5", "d": "9y + 5"}, {"n": 58, "q": "A theater has 24 rows with 15 seats in each row. If 296 seats are filled, how many seats are empty?", "correct": "A", "domain": "Numbers and Operations", "e": "Why A is correct: 24 × 15 = 360 seats, and 360 − 296 = 64 are empty.\n\nWhy the others are wrong:\nB. 56 is 8 too low; check the subtraction: 296 + 56 = 352.\nC. 360 is the total number of seats.\nD. 74 is 10 too high; 296 + 74 = 370.", "a": "64", "b": "56", "c": "360", "d": "74"}, {"n": 59, "q": "A school had 400 students. This year it has 440. By what percent did the number of students increase?", "correct": "C", "domain": "Numbers and Operations", "e": "Why C is correct: The increase is 40, and 40 ÷ 400 = 0.10, which is 10%.\n\nWhy the others are wrong:\nA. 4% divides 40 by 1,000 instead of 400.\nB. 11% divides 40 by about 360 instead of the original 400.\nD. 40 is the increase in students, not the percent.", "a": "4%", "b": "11%", "c": "10%", "d": "40%"}, {"n": 60, "q": "A tank is 2/5 full. After 30 more liters are added, it is completely full. How many liters does the tank hold?", "correct": "A", "domain": "Numbers and Operations", "e": "Why A is correct: The 30 liters fill the remaining 3/5, so 1/5 = 10 liters and the full tank holds 50 liters.\n\nWhy the others are wrong:\nB. 45 treats 30 liters as 2/3 of the tank.\nC. 12 is 2/5 of 30, which is not what the problem asks.\nD. 75 treats 30 liters as 2/5 of the tank.", "a": "50 liters", "b": "45 liters", "c": "12 liters", "d": "75 liters"}, {"n": 61, "q": "A 12-ounce box of cereal costs $3.60. What is the price per ounce?", "correct": "A", "domain": "Numbers and Operations", "e": "Why A is correct: 3.60 ÷ 12 = 0.30, so the cereal costs $0.30 per ounce.\n\nWhy the others are wrong:\nB. $3.00 subtracts 60 cents instead of dividing.\nC. $0.03 moves the decimal one place too far.\nD. $0.36 divides by 10 instead of 12.", "a": "$0.30", "b": "$3.00", "c": "$0.03", "d": "$0.36"}, {"n": 62, "q": "A plumber charges a $40 visit fee plus $25 per hour. The total bill was $140. Which equation finds the number of hours, h?", "correct": "C", "domain": "Numbers and Operations", "e": "Why C is correct: $25 for each hour plus the one-time $40 fee equals $140; solving gives h = 4.\n\nWhy the others are wrong:\nA. This adds the two prices and divides the bill by hours.\nB. This adds the fee to the hourly rate, as if the fee were charged every hour.\nD. This charges $40 per hour and $25 once, which reverses the costs.", "a": "25 + 40 = 140h", "b": "65h = 140", "c": "25h + 40 = 140", "d": "40h + 25 = 140"}, {"n": 63, "q": "A triangular sail has a base of 8 feet and a height of 9 feet. What is its area?", "correct": "C", "domain": "Geometry, Measurement & Data", "e": "Why C is correct: Area = ½ × 8 × 9 = 36 square feet.\n\nWhy the others are wrong:\nA. 34 doubles the sum of base and height.\nB. 72 forgets to take half.\nD. 17 adds the base and height.", "a": "34 square feet", "b": "72 square feet", "c": "36 square feet", "d": "17 square feet"}, {"n": 64, "q": "A circular rug has a radius of 3 feet. What is its area? (Use π ≈ 3.14)", "correct": "D", "domain": "Geometry, Measurement & Data", "e": "Why D is correct: Area = π × r² = 3.14 × 9 = 28.26 square feet.\n\nWhy the others are wrong:\nA. 18.84 is the circumference, 2 × π × 3.\nB. 9.42 multiplies π by 3 instead of by 3².\nC. 113.04 uses the diameter, 6, in place of the radius.", "a": "18.84 square feet", "b": "9.42 square feet", "c": "113.04 square feet", "d": "28.26 square feet"}, {"n": 65, "q": "A sandbox is 5 feet long, 4 feet wide, and 1.5 feet deep. How many cubic feet of sand will fill it?", "correct": "A", "domain": "Geometry, Measurement & Data", "e": "Why A is correct: Volume = 5 × 4 × 1.5 = 30 cubic feet.\n\nWhy the others are wrong:\nB. 60 uses a depth of 3 feet instead of 1.5.\nC. 10.5 adds the three dimensions.\nD. 20 leaves out the depth.", "a": "30 cubic feet", "b": "60 cubic feet", "c": "10.5 cubic feet", "d": "20 cubic feet"}, {"n": 66, "q": "A five-sided garden has sides of 4 m, 6 m, 5 m, 7 m, and 3 m. What is the perimeter?", "correct": "D", "domain": "Geometry, Measurement & Data", "e": "Why D is correct: Add all five sides: 4 + 6 + 5 + 7 + 3 = 25 meters.\n\nWhy the others are wrong:\nA. 20 leaves out the 5-meter side.\nB. 22 leaves out the 3-meter side.\nC. 30 is 5 meters too many.", "a": "20 meters", "b": "22 meters", "c": "30 meters", "d": "25 meters"}, {"n": 67, "q": "A ribbon is 54 inches long. How many feet is that? (1 foot = 12 inches)", "correct": "A", "domain": "Geometry, Measurement & Data", "e": "Why A is correct: 54 ÷ 12 = 4.5 feet.\n\nWhy the others are wrong:\nB. 4 feet is only 48 inches.\nC. 648 multiplies by 12 instead of dividing.\nD. 5.4 divides by 10 instead of 12.", "a": "4.5 feet", "b": "4 feet", "c": "648 feet", "d": "5.4 feet"}, {"n": 68, "q": "A recipe calls for 6 cups of milk. How many pints is that? (1 pint = 2 cups)", "correct": "B", "domain": "Geometry, Measurement & Data", "e": "Why B is correct: 6 ÷ 2 = 3 pints.\n\nWhy the others are wrong:\nA. 4 pints is 8 cups.\nC. 12 multiplies by 2 instead of dividing.\nD. 8 adds 2 instead of dividing by 2.", "a": "4 pints", "b": "3 pints", "c": "12 pints", "d": "8 pints"}, {"n": 69, "q": "An angle measures 135°. What kind of angle is it?", "correct": "D", "domain": "Geometry, Measurement & Data", "e": "Why D is correct: An obtuse angle is greater than 90° and less than 180°.\n\nWhy the others are wrong:\nA. A right angle is exactly 90°.\nB. A straight angle is exactly 180°.\nC. An acute angle is less than 90°.", "a": "Right", "b": "Straight", "c": "Acute", "d": "Obtuse"}, {"n": 70, "q": "The radius of a circle is 7 inches. What is its diameter?", "correct": "D", "domain": "Geometry, Measurement & Data", "e": "Why D is correct: The diameter is twice the radius: 2 × 7 = 14 inches.\n\nWhy the others are wrong:\nA. 3.5 is half the radius.\nB. 49 squares the radius.\nC. 21 multiplies by 3 instead of 2.", "a": "3.5 inches", "b": "49 inches", "c": "21 inches", "d": "14 inches"}, {"n": 71, "q": "A table shows that a bakery sold 20 muffins and 35 cookies. What is the ratio of muffins to cookies in simplest form?", "correct": "D", "domain": "Geometry, Measurement & Data", "e": "Why D is correct: 20:35, divided by 5, simplifies to 4:7.\n\nWhy the others are wrong:\nA. 20:55 compares muffins to the total.\nB. 2:3 is not equivalent to 20:35.\nC. 7:4 is cookies to muffins.", "a": "20:55", "b": "2:3", "c": "7:4", "d": "4:7"}, {"n": 72, "q": "A pie chart shows that 15% of 300 survey responses chose \"Science\" as a favorite subject. How many responses chose Science?", "correct": "C", "domain": "Geometry, Measurement & Data", "e": "Why C is correct: 15% of 300 = 0.15 × 300 = 45.\n\nWhy the others are wrong:\nA. 20 divides 300 by 15.\nB. 15 is the percent, not the number of responses.\nD. 30 is 10% of 300.", "a": "20", "b": "15", "c": "45", "d": "30"}, {"n": 73, "q": "A photo that is 4 inches wide and 6 inches tall is enlarged so that it is 10 inches wide. How tall is the enlarged photo?", "correct": "B", "domain": "Geometry, Measurement & Data", "e": "Why B is correct: The width grows by 10 ÷ 4 = 2.5 times, so the height is 6 × 2.5 = 15 inches.\n\nWhy the others are wrong:\nA. 24 multiplies the height by 4.\nC. 12 adds 6 inches instead of scaling.\nD. 6⅔ sets up the proportion upside down: 10 × 4 ÷ 6.", "a": "24 inches", "b": "15 inches", "c": "12 inches", "d": "6⅔ inches"}, {"n": 74, "q": "A figure is made of a square with sides of 6 cm and a triangle on top with a base of 6 cm and a height of 4 cm. What is the total area?", "correct": "C", "domain": "Geometry, Measurement & Data", "e": "Why C is correct: Square: 6 × 6 = 36. Triangle: ½ × 6 × 4 = 12. Total: 36 + 12 = 48 square centimeters.\n\nWhy the others are wrong:\nA. 36 is only the square.\nB. 40 adds the triangle's height instead of its area.\nD. 60 forgets to take half of the triangle's base × height.", "a": "36 square centimeters", "b": "40 square centimeters", "c": "48 square centimeters", "d": "60 square centimeters"}, {"n": 75, "q": "A race is 5 kilometers long. How many meters is that? (1 kilometer = 1,000 meters)", "correct": "D", "domain": "Geometry, Measurement & Data", "e": "Why D is correct: 5 × 1,000 = 5,000 meters.\n\nWhy the others are wrong:\nA. 50 multiplies by 10 instead of 1,000.\nB. 500 multiplies by 100 instead of 1,000.\nC. 50,000 multiplies by 10,000 instead of 1,000.", "a": "50 meters", "b": "500 meters", "c": "50,000 meters", "d": "5,000 meters"}], ["Reading", "Writing", "Numbers and Operations", "Geometry, Measurement & Data"], "parapathways-test-4", 25);</script>
+</body>
+</html>

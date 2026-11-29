@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Question Bank, Geometry & Data Set 10 — ParaPathways Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12141F; --paper:#EFEDE4; --surface:#FFFFFF;
+  --navy:#131C47; --navy-2:#1E2C6B; --navy-ink:#ffffff; --gold:#D6A61E; --gold-ink:#1B1500;
+  --line:#D3CFC0; --line-strong:#B7B29E;
+  --muted:#3E4155; --muted-2:#6B6E82;
+  --brick:#B23A26; --brick-ink:#ffffff;
+  --shadow: 0 2px 4px rgba(18,20,31,.06), 0 16px 32px -18px rgba(18,20,31,.28);
+  --radius: 10px;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:"Work Sans",system-ui,sans-serif; font-size:16.5px; line-height:1.6; padding-inline:20px;}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.01em; text-wrap:balance; margin:0; color:var(--ink);}
+.eyebrow,.btn,.stat-num,.step-label,.section-tag{font-family:"Barlow Condensed",system-ui,sans-serif;}
+.mono,.stat-num,.subject-chip b{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums;}
+a{color:inherit;}
+.shell{max-width:640px; margin:0 auto; padding-block:0 56px;}
+.topbar{display:flex; align-items:center; gap:10px; padding-block:18px; margin-bottom:0;}
+.topbar .mark{width:30px; height:30px; flex:none;}
+.topbar .brand{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; color:var(--navy);}
+.topbar .brand-sub{font-family:"Work Sans",sans-serif; font-size:.82rem; color:var(--muted-2);}
+.back-link{display:inline-block; margin:18px 0; font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.02em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.4em .9em; border-radius:5px; text-decoration:none;}
+.hero{background:var(--navy); color:var(--navy-ink); margin-top:8px; padding:32px 24px 44px; border-radius:14px; border-bottom:5px solid var(--gold);}
+.eyebrow{display:inline-flex; align-items:center; gap:.5em; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.3em .8em; border-radius:4px;}
+.hero h1{font-size:clamp(2.1rem,7vw,2.85rem); line-height:1.05; margin-top:.7rem; max-width:19ch; color:#fff;}
+.hero p.lede{margin-top:.9rem; color:#D9DDF2; font-size:1.1rem; max-width:42ch; font-weight:400;}
+.vitals{margin:-24px 10px 0; background:var(--surface); border:2px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; position:relative; z-index:2;}
+.vitals-head{padding:10px 18px; background:var(--ink); color:#fff;}
+.vitals-head .label{font-family:"Barlow Condensed",sans-serif; font-size:.85rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;}
+.vitals-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+.vitals-grid .cell{padding:16px 10px; border-right:1px solid var(--line); border-top:1px solid var(--line); text-align:center;}
+.vitals-grid .cell:nth-child(4n){border-right:none;}
+.vitals-grid .cell:nth-child(-n+4){border-top:none;}
+.stat-num{font-size:2rem; font-weight:700; color:var(--navy); line-height:1; display:block;}
+.stat-label{margin-top:6px; font-family:"Work Sans",sans-serif; font-size:.72rem; color:var(--muted); line-height:1.3; text-transform:uppercase; letter-spacing:.02em; font-weight:600;}
+.section-tag{display:inline-flex; align-items:center; gap:.5em; margin-top:48px; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--navy); padding:.4em .9em; border-radius:4px;}
+h2.section-title{margin-top:14px; font-size:1.7rem;}
+.chart{margin-top:18px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.chart-row{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:20px 20px; align-items:start;}
+.chart-row + .chart-row{border-top:1px solid var(--line);}
+.chart-row .idx{width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem;}
+.chart-row .step-label{font-weight:700; font-size:1.12rem; margin:0 0 .3rem; text-transform:none; font-family:"Work Sans",sans-serif; color:var(--ink);}
+.chart-row p{margin:0; color:var(--muted); font-size:.98rem;}
+.cta-row{margin:14px 20px 20px; display:flex; flex-wrap:wrap; gap:10px;}
+.btn{display:inline-flex; align-items:center; gap:.55em; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.02em; text-transform:uppercase; padding:.7em 1.3em; border-radius:6px; text-decoration:none; border:2px solid transparent;}
+.btn-navy{background:var(--navy); color:#fff;}
+.btn-gold{background:var(--gold); color:var(--gold-ink);}
+.btn-brick{background:var(--brick); color:var(--brick-ink);}
+.btn-ghost{background:#fff; color:var(--navy); border-color:var(--ink);}
+.subject-chip{margin:0 20px 20px; display:inline-block; font-family:"Work Sans",sans-serif; font-size:.85rem; color:var(--ink); background:#fff; border:2px dashed var(--brick); border-radius:6px; padding:.55em .8em;}
+.alt-path{margin-top:22px; padding:16px 18px; border:2px solid var(--line-strong); color:var(--muted); font-size:.95rem; background:var(--surface); border-radius:var(--radius);}
+.alt-path b{color:var(--ink);}
+.todo{display:inline-block; margin:0 20px 14px; font-size:.8rem; font-weight:700; color:var(--brick); font-family:"IBM Plex Mono",monospace;}
+.soon{margin-top:28px; padding:32px 22px; text-align:center; border:2px dashed var(--line-strong); border-radius:var(--radius); background:var(--surface); color:var(--muted);}
+.soon b{color:var(--ink); display:block; margin-bottom:.4em; font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; text-transform:uppercase;}
+.hub-card{margin-top:22px; padding:22px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.hub-card h3{font-size:1.35rem;}
+.hub-card p{color:var(--muted); font-size:.98rem; margin:.6rem 0 0; font-family:"Work Sans",sans-serif; text-transform:none;}
+.hub-card .cta-row{margin:16px 0 0; padding:0;}
+footer{margin-top:52px; padding-top:22px; border-top:2px solid var(--ink); color:var(--muted-2); font-size:.82rem;}
+footer p{margin:.25em 0;}
+@media (max-width:520px){
+  .vitals-grid{grid-template-columns:repeat(2,1fr);}
+  .vitals-grid .cell:nth-child(2n){border-right:none;}
+  .vitals-grid .cell:nth-child(-n+2){border-top:none;}
+  .vitals-grid .cell:nth-child(3),.vitals-grid .cell:nth-child(4){border-top:1px solid var(--line);}
+}
+
+:root{--ok:#1D6B3F; --ok-soft:#E4F2EA; --bad:#B3402A; --bad-soft:#FBE9E4;}
+.shell.wide{max-width:760px;}
+.card-list{display:flex; flex-direction:column; gap:12px; margin-top:18px;}
+.tcard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); text-decoration:none;}
+.tcard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.tcard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.tcard .go{flex:none; font-family:"Work Sans",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px;}
+.note{margin-top:22px; padding:14px 16px; border-left:3px solid var(--line-strong); background:var(--surface); border-radius:0 var(--radius) var(--radius) 0; color:var(--muted); font-size:.92rem;}
+.btn[disabled]{opacity:.45; cursor:not-allowed;}
+button.btn{cursor:pointer; font-family:"Work Sans",system-ui,sans-serif;}
+.panel{margin-top:22px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.panel h2{font-family:"Work Sans",sans-serif; font-size:1.05rem; margin:0 0 .6rem;}
+.panel p{margin:.5rem 0; color:var(--muted);}
+.panel ul{margin:.5rem 0 1rem; padding-left:1.2rem; color:var(--muted);}
+.gate{display:flex; gap:.7rem; align-items:flex-start; margin:14px 0 16px; font-size:.95rem;}
+.gate input{margin-top:.25rem; width:18px; height:18px; accent-color:var(--navy); flex:none;}
+.runbar{position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; margin-top:16px; background:var(--navy); color:#fff; border-radius:var(--radius); font-family:"Work Sans",sans-serif; font-size:.82rem; font-weight:600;}
+.runbar .mono{font-size:.9rem;}
+.bar{height:6px; border-radius:3px; background:var(--line); overflow:hidden;}
+.bar > i{display:block; height:100%; background:var(--navy-2);}
+.q{margin-top:18px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.q .qno{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--navy-2); font-weight:600; letter-spacing:.04em;}
+.q .qdom{font-family:"Work Sans",sans-serif; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); margin-left:.6rem;}
+.q .stem{margin:.6rem 0 .9rem; font-size:1.02rem; line-height:1.5;}
+.opt{display:flex; gap:.8rem; width:100%; text-align:left; align-items:flex-start; padding:.75rem .85rem; margin-top:.5rem; background:var(--paper); border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); cursor:pointer;}
+.opt .l{flex:none; width:1.7rem; height:1.7rem; border-radius:50%; border:1.5px solid var(--line-strong); display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--muted);}
+.opt .t{min-width:0; padding-top:.1rem; line-height:1.45;}
+.opt.sel{border-color:var(--navy); background:#E6E9F7;}
+.opt.sel .l{background:var(--navy); border-color:var(--navy); color:#fff;}
+.opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.secnav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap;}
+.secnav .mid{font-size:.82rem; color:var(--muted); font-family:"IBM Plex Mono",monospace;}
+.dots{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.dots button{width:2rem; height:2rem; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--muted); cursor:pointer;}
+.dots button.done{background:var(--navy); border-color:var(--navy); color:#fff;}
+.dots button.cur{outline:2px solid var(--gold); outline-offset:1px;}
+.score{margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+.score-top{padding:22px 20px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line);}
+.score-top .big{font-family:"IBM Plex Mono",monospace; font-size:2.6rem; font-weight:600; color:var(--navy); line-height:1;}
+.score-top .sub{color:var(--muted); font-size:.95rem; min-width:0;}
+.refline{position:relative; margin:18px 20px 6px; height:10px; border-radius:5px; background:var(--line);}
+.refline i{position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--navy-2);}
+.refline b{position:absolute; top:-5px; width:2px; height:20px; background:var(--gold);}
+.reflabel{margin:0 20px 18px; font-size:.78rem; color:var(--muted-2);}
+.dom{padding:0 20px 18px;}
+.dom-row{display:grid; grid-template-columns:minmax(0,1fr) 3.4rem; gap:4px 12px; margin-top:12px; font-size:.88rem;}
+.dom-row .n{font-family:"IBM Plex Mono",monospace; text-align:right; color:var(--navy); font-weight:600;}
+.dom-row .bar{grid-column:1 / -1;}
+.actions{display:flex; gap:10px; flex-wrap:wrap; padding:0 20px 22px;}
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-top:22px;}
+.tabs button{padding:.5em .9em; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); font:600 .82rem "Work Sans",sans-serif; cursor:pointer;}
+.tabs button[aria-pressed="true"]{background:var(--navy); color:#fff; border-color:var(--navy);}
+.rev .opt{cursor:default;}
+.rev .opt.right{border-color:var(--ok); background:var(--ok-soft);}
+.rev .opt.right .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.rev .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.rev .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.tag{display:inline-block; margin-left:.5rem; font:600 .68rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase;}
+.tag.ok{color:var(--ok);} .tag.bad{color:var(--bad);} .tag.skip{color:var(--muted-2);}
+.why{margin-top:14px; padding:14px 16px; border-radius:8px; background:#FBF1CF; border:1px solid #EBD6AE; font-size:.93rem;}
+.why h4{margin:0 0 .35rem; font:700 .72rem "Work Sans",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--gold);}
+.why p{margin:.3rem 0; color:var(--ink);}
+.why .others{margin-top:.6rem; padding-top:.6rem; border-top:1px dashed #E1C58E;}
+.why .others p{font-size:.9rem; color:var(--muted);}
+.why .others b{font-family:"IBM Plex Mono",monospace; color:var(--ink);}
+@media (max-width:520px){.q{padding:14px;} .runbar{font-size:.76rem;}}
+
+.callout{margin-top:26px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.callout.alert{border-color:var(--gold); background:#FBF1CF;}
+.callout h3{font-family:"Work Sans",sans-serif; font-size:1.1rem; margin:.4rem 0 0;}
+.callout p{margin:.6rem 0 0; color:var(--muted);}
+.feat{display:grid; grid-template-columns:28px 1fr; gap:12px; padding:14px 0; border-top:1px solid var(--line);}
+.feat:first-child{border-top:none; padding-top:0;}
+.feat .tick{width:24px; height:24px; border-radius:6px; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem;}
+.feat h3{font-family:"Work Sans",sans-serif; font-size:1rem; margin:0;}
+.feat p{margin:.2rem 0 0; color:var(--muted); font-size:.95rem;}
+.or{display:flex; align-items:center; gap:12px; margin:18px 0; color:var(--muted-2); font:600 .75rem "Work Sans",sans-serif; letter-spacing:.1em; text-transform:uppercase;}
+.or::before,.or::after{content:""; flex:1; height:1px; background:var(--line-strong);}
+.how{padding:20px; border-radius:var(--radius); border:1px solid var(--line); background:var(--surface);}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.how p{margin:0; color:var(--muted);}
+.how .cta-row{margin:14px 0 0;}
+.faq dt{font:600 1rem "Work Sans",sans-serif; margin-top:16px;}
+.faq dd{margin:.25rem 0 0; color:var(--muted);}
+.pk-head{margin-top:22px;}
+.pk-head .n{font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.06em; color:var(--navy-2); text-transform:uppercase;}
+.pk-head h2{font-family:"Work Sans",sans-serif; font-size:1.6rem; margin:.3rem 0 0;}
+.pcard{margin-top:16px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.pcard .qmeta{display:flex; gap:.7rem; align-items:baseline; font:600 .72rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--muted-2);}
+.pcard .qmeta .num{font-family:"IBM Plex Mono",monospace; color:var(--navy-2);}
+.pcard .qtext{margin:.6rem 0 .8rem; font-size:1.02rem; line-height:1.5;}
+.pcard .opt{cursor:pointer;}
+.pcard.answered .opt{cursor:default;}
+.pcard.answered .opt.correct{border-color:var(--ok); background:var(--ok-soft);}
+.pcard.answered .opt.correct .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.pcard.answered .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.pcard.answered .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.verdict{font:700 .78rem "Work Sans",sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-top:14px;}
+.verdict.good{color:var(--ok);} .verdict.bad{color:var(--bad);}
+.area-nav{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px;}
+.area-nav .btn{flex:1 1 30%; justify-content:center; text-align:center;}
+#score-readout{margin-left:auto; font:600 .75rem "IBM Plex Mono",monospace;}
+.acard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.acard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.acard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.acard .prog{font:600 .75rem "IBM Plex Mono",monospace; color:var(--navy-2);}
+.acard .go{flex:none; font:600 .8rem "Work Sans",sans-serif; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px; text-decoration:none;}
+.linkbtn{background:none; border:none; padding:0; font:600 .78rem "Work Sans",sans-serif; letter-spacing:.04em; color:var(--muted); text-decoration:underline; cursor:pointer;}
+
+:root{--correct:#1D6B3F; --incorrect:#B23A26; --correct-soft:#E3F1E8; --incorrect-soft:#F8E4E0; --muted-2:#6B6E82;}
+.btn-teal{background:var(--navy); color:#fff;}
+.callout.alert{background:#FBF1CF; border-color:var(--gold);}
+.tcard h3,.acard h3{font-size:1.2rem; text-transform:uppercase;}
+.tcard p,.acard p{font-family:"Work Sans",sans-serif; text-transform:none;}
+.tcard .go,.acard .go{font-family:"Barlow Condensed",sans-serif; font-size:1rem;}
+.why h4{color:var(--brick);}
+.why .others{border-top-color:#D8C27A;}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.bonusban{background:var(--navy); color:#fff; border:3px solid var(--gold); border-radius:var(--radius); padding:20px 18px; margin:22px 0; text-align:center; box-shadow:0 8px 22px -12px rgba(19,28,71,.55);}
+.bonusban .free{display:inline-block; background:var(--gold); color:var(--gold-ink); font-family:"Barlow Condensed",sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:1rem; padding:3px 12px; border-radius:999px; margin-bottom:10px;}
+.bonusban h2{color:#fff; font-size:1.9rem; line-height:1.05; margin:0 0 8px;}
+.bonusban p{color:#E6E9F7; margin:0 auto 16px; max-width:34ch;}
+.bonusban .bigbtn{display:block; background:var(--gold); color:var(--gold-ink); text-decoration:none; font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.03em; font-size:1.35rem; padding:15px 12px; border-radius:8px;}
+.bonusban .bigbtn:hover,.bonusban .bigbtn:focus-visible{background:#fff; outline:3px solid var(--gold);}
+</style>
+</head>
+<body>
+<div class="shell wide">
+
+  <div class="topbar">
+    <svg class="mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <rect width="30" height="30" rx="5" fill="#131C47"/>
+      <path d="M7 22L13 15L17 19L23 10" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 9.5H23.5V14.5" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand">ParaPathways Study Suite</span>
+    <span class="brand-sub">— Digital Companion</span>
+  </div>
+
+  <a href="./" class="back-link">← All sets</a>
+  <div class="runbar"><span>PARAPATHWAYS QUESTION BANK</span><span id="score-readout"></span></div>
+  <div class="pk-head"><div class="n">Geometry, Measurement & Data · Set 10 of 10 · 25 questions</div><h2>Geometry & Data, Set 10</h2></div>
+  
+<div class="pcard" data-q="1">
+  <div class="qmeta"><span class="num">Q1</span><span>Mixed (area and perimeter)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A rectangular playground is 30 m by 20 m. What is its area?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">100 square m</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">600 square m</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">1,200 square m</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">50 square m</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>30 × 20 = 600.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>100 is the perimeter.</p><p><b>C. </b>1,200 doubles the area.</p><p><b>D. </b>50 adds the sides.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="2">
+  <div class="qmeta"><span class="num">Q2</span><span>Mixed (perimeter)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">How much fencing goes around a square garden with an area of 81 square feet?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">81 feet</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">36 feet</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">9 feet</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">18 feet</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Each side is 9 feet, and 4 × 9 = 36.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>81 is the area.</p><p><b>C. </b>9 is one side.</p><p><b>D. </b>18 counts only two sides.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="3">
+  <div class="qmeta"><span class="num">Q3</span><span>Mixed (volume)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A storage cube is 2 meters on each edge. What is its volume?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">24 cubic m</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">6 cubic m</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">8 cubic m</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">4 cubic m</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>2 × 2 × 2 = 8.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>24 is the surface area.</p><p><b>B. </b>6 multiplies 2 by 3.</p><p><b>D. </b>4 is one face.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="4">
+  <div class="qmeta"><span class="num">Q4</span><span>Mixed (conversion and area)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A rug is 6 feet by 9 feet. What is its area in square yards? (1 yard = 3 feet)</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">54 square yards</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">2 square yards</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">18 square yards</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">6 square yards</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>6 ft = 2 yd and 9 ft = 3 yd, so 2 × 3 = 6 square yards.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>54 is the area in square feet.</p><p><b>B. </b>2 is only one side in yards.</p><p><b>C. </b>18 divides 54 by 3 only once.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="5">
+  <div class="qmeta"><span class="num">Q5</span><span>Mixed (angles)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A triangle has angles of 2x, 3x, and 4x. What is x?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">20°</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">60°</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">30°</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">40°</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>9x = 180, so x = 20.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>60° is the angle of an equilateral triangle.</p><p><b>C. </b>30° makes a total of 270°.</p><p><b>D. </b>40° makes the angles add to 360°.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="6">
+  <div class="qmeta"><span class="num">Q6</span><span>Mixed (circle)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A circular garden has a diameter of 10 m. What is its area? (Use π ≈ 3.14)</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">314 square m</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">31.4 square m</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">78.5 square m</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">15.7 square m</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Radius 5, so 3.14 × 25 = 78.5.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>314 uses the diameter as the radius.</p><p><b>B. </b>31.4 is the circumference.</p><p><b>D. </b>15.7 is half the circumference.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="7">
+  <div class="qmeta"><span class="num">Q7</span><span>Mixed (ratio)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A school has 3 teachers for every 60 students. How many teachers are needed for 240 students?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">12</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">180</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">4</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">20</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>1 teacher per 20 students, and 240 ÷ 20 = 12.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>180 subtracts.</p><p><b>C. </b>4 uses 60 students per teacher.</p><p><b>D. </b>20 is the number of students per teacher.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="8">
+  <div class="qmeta"><span class="num">Q8</span><span>Mixed (time)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A bus ride takes 1 hour 45 minutes. A student leaves at 7:30 a.m. When does she arrive?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">8:75 a.m.</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">8:15 a.m.</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">9:15 a.m.</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">9:45 a.m.</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>7:30 + 1 hour = 8:30, and + 45 minutes = 9:15.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>8:75 is not a real time.</p><p><b>B. </b>8:15 adds only 45 minutes.</p><p><b>D. </b>9:45 adds 2 hours 15 minutes.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="9">
+  <div class="qmeta"><span class="num">Q9</span><span>Mixed (shapes)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A quadrilateral has four equal sides but no right angles. What is it?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Rectangle</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Square</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Trapezoid</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Rhombus</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>A rhombus has four equal sides, and its angles need not be right angles.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>A rectangle has four right angles.</p><p><b>B. </b>A square has four right angles.</p><p><b>C. </b>A trapezoid has one pair of parallel sides and need not have equal sides.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="10">
+  <div class="qmeta"><span class="num">Q10</span><span>Mixed (composite area)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A room is 12 ft by 10 ft with a 4-ft by 3-ft closet that is part of the room. How much floor is outside the closet?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">132 square feet</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">12 square feet</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">120 square feet</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">108 square feet</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>120 − 12 = 108.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>132 adds the closet.</p><p><b>B. </b>12 is the closet.</p><p><b>C. </b>120 is the whole room.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="11">
+  <div class="qmeta"><span class="num">Q11</span><span>Mixed (pie chart)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A pie chart shows a $50 allowance: 40% saved, 30% food, 30% games. How much is spent on games?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">$20</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">$15</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">$30</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">$35</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>30% of $50 = $15.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>$20 is the amount saved.</p><p><b>C. </b>$30 is the percent.</p><p><b>D. </b>$35 is the amount spent on food and games together.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="12">
+  <div class="qmeta"><span class="num">Q12</span><span>Mixed (metric)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A runner runs 800 meters four times. How many kilometers is that?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">0.32 km</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">32 km</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">3,200 km</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">3.2 km</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>800 × 4 = 3,200 m, and 3,200 ÷ 1,000 = 3.2 km.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>0.32 divides by 10,000.</p><p><b>B. </b>32 divides by 100.</p><p><b>C. </b>3,200 is the distance in meters.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="13">
+  <div class="qmeta"><span class="num">Q13</span><span>Mixed (scale)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A model car is 1/20 the size of the real car. The model is 9 inches long. How long is the real car?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">29 inches</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">90 inches</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">0.45 inches</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">180 inches</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>9 × 20 = 180 inches.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>29 adds.</p><p><b>B. </b>90 multiplies by 10.</p><p><b>C. </b>0.45 divides.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="14">
+  <div class="qmeta"><span class="num">Q14</span><span>Mixed (symmetry)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Which shape has exactly one line of symmetry?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Circle</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Square</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Rectangle (not a square)</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Isosceles triangle (not equilateral)</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>A non-equilateral isosceles triangle folds evenly along one line only.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>A circle has infinitely many.</p><p><b>B. </b>A square has 4 lines of symmetry.</p><p><b>C. </b>A rectangle has 2.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="15">
+  <div class="qmeta"><span class="num">Q15</span><span>Mixed (surface area)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">How much paper is needed to cover all six faces of a cube with 4-inch edges?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">16 square inches</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">64 square inches</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">96 square inches</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">48 square inches</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Each face is 16, and 6 × 16 = 96.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>16 is one face.</p><p><b>B. </b>64 is the volume.</p><p><b>D. </b>48 counts only three faces.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="16">
+  <div class="qmeta"><span class="num">Q16</span><span>Mixed (supplementary)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Two angles form a straight line. One is 4 times the other. What is the smaller angle?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">18°</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">36°</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">144°</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">45°</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>x + 4x = 180, so x = 36.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>18° makes the total 90°.</p><p><b>C. </b>144° is the larger angle.</p><p><b>D. </b>45° uses 4x = 180.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="17">
+  <div class="qmeta"><span class="num">Q17</span><span>Mixed (unit rate)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A faucet fills a 12-gallon tub in 4 minutes. How many gallons per minute is that?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">48</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">8</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">3</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">16</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>12 ÷ 4 = 3 gallons per minute.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>48 multiplies.</p><p><b>B. </b>8 subtracts.</p><p><b>D. </b>16 adds.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="18">
+  <div class="qmeta"><span class="num">Q18</span><span>Mixed (perimeter of composite)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A shape is made of two squares side by side, each with sides of 5 cm. What is the perimeter of the combined shape?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">40 cm</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">20 cm</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">50 cm</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">30 cm</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>The shape is a 10-by-5 rectangle: 2 × (10 + 5) = 30.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>40 counts the shared side twice.</p><p><b>B. </b>20 is the perimeter of one square.</p><p><b>C. </b>50 is the area.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="19">
+  <div class="qmeta"><span class="num">Q19</span><span>Mixed (mean)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Over five days a store sold 12, 15, 10, 13, and 20 umbrellas. What was the average per day?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">14</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">70</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">15</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">13</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>70 ÷ 5 = 14.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>70 is the total.</p><p><b>C. </b>15 is one day's sales.</p><p><b>D. </b>13 is one day's sales.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="20">
+  <div class="qmeta"><span class="num">Q20</span><span>Mixed (proportion)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A 10-pound bag of dog food lasts 20 days. How many days does a 25-pound bag last?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">12.5 days</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">50 days</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">40 days</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">35 days</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>2 days per pound × 25 = 50 days.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>12.5 sets the ratio upside down.</p><p><b>C. </b>40 is a 20-pound bag.</p><p><b>D. </b>35 adds 15 to 20.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="21">
+  <div class="qmeta"><span class="num">Q21</span><span>Mixed (classifying)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A triangle has sides of 3, 4, and 5 cm and one 90° angle. Which describes it?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Equilateral triangle</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Obtuse triangle</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Right scalene triangle</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Acute isosceles triangle</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>It has a right angle and no equal sides.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>The sides are not all equal.</p><p><b>B. </b>It has no angle greater than 90°.</p><p><b>D. </b>It has a right angle, and no two sides are equal.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="22">
+  <div class="qmeta"><span class="num">Q22</span><span>Mixed (capacity)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A punch bowl holds 3 gallons. How many 1-cup servings is that? (1 gallon = 16 cups)</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">48</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">19</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">16</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">24</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>3 × 16 = 48 cups.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>19 adds.</p><p><b>C. </b>16 is one gallon.</p><p><b>D. </b>24 is 1.5 gallons.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="23">
+  <div class="qmeta"><span class="num">Q23</span><span>Mixed (trapezoid)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A trapezoid-shaped window has bases of 3 ft and 5 ft and a height of 2 ft. What is its area?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">8 square feet</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">16 square feet</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">10 square feet</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">30 square feet</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>½ × (3 + 5) × 2 = 8.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>16 forgets to take half.</p><p><b>C. </b>10 adds all three numbers.</p><p><b>D. </b>30 multiplies all three numbers.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="24">
+  <div class="qmeta"><span class="num">Q24</span><span>Mixed (data)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">The heights of five plants are 4, 6, 6, 8, and 11 cm. What are the median and the mode?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Median 6, mode 6</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Median 6, mode 11</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Median 7, mode 4</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Median 8, mode 6</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>The middle value is 6, and 6 appears most often.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>11 appears only once, so it is not the mode.</p><p><b>C. </b>7 is the mean, and 4 is not the mode.</p><p><b>D. </b>8 is not the middle value.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="25">
+  <div class="qmeta"><span class="num">Q25</span><span>Mixed (conversion word problem)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A recipe needs 1.5 kg of flour. Flour comes in 500 g bags. How many bags are needed?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">1.5</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">3</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">2</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">30</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>1.5 kg = 1,500 g, and 1,500 ÷ 500 = 3.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>1.5 does not convert kilograms to grams.</p><p><b>C. </b>2 bags give only 1,000 g.</p><p><b>D. </b>30 divides by 50 instead of 500.</p></div></div>
+  </div>
+</div>
+  <div class="area-nav"><a class="btn btn-ghost" href="geometry-data-09.html">← Previous set</a><a class="btn btn-ghost" href="./">All sets</a><a class="btn btn-navy" href="./">All sets →</a></div>
+
+  <footer>
+    <p>Not affiliated with, endorsed by, or sponsored by Educational Testing Service (ETS), the owner of the ParaPathways assessment.</p>
+    <p>© 2026 CLEAR Thinking Guides. All rights reserved.</p>
+  </footer>
+</div>
+<script>
+(function(){
+var KEY="parapathways-qb:geometry-data-10", saved={};
+try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ saved={}; }
+var cards=document.querySelectorAll('.pcard'), TOTAL=cards.length;
+function score(){ var a=0,c=0; cards.forEach(function(k){ if(k.classList.contains('answered')){a++; if(k.dataset.ok==='1')c++;} });
+  document.getElementById('score-readout').textContent=a+' / '+TOTAL+' answered'+(a?'  ·  '+c+' correct':''); }
+function reveal(card,letter,persist){
+  if(card.classList.contains('answered')) return;
+  var opt=card.querySelector('button.opt[data-letter="'+letter+'"]'); if(!opt) return;
+  card.classList.add('answered'); var ok=opt.dataset.correct==='1'; card.dataset.ok=ok?'1':'0';
+  opt.classList.add(ok?'correct':'wrong');
+  if(!ok){ var r=card.querySelector('button.opt[data-correct="1"]'); if(r) r.classList.add('correct'); }
+  var res=card.querySelector('.result'); res.hidden=false;
+  var v=res.querySelector('.verdict'); v.textContent=ok?'Correct':'Not quite'; v.className='verdict '+(ok?'good':'bad');
+  if(persist){ saved[card.dataset.q]=[letter,ok?1:0]; try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} }
+}
+cards.forEach(function(card){
+  card.querySelectorAll('button.opt').forEach(function(b){ b.addEventListener('click',function(){ reveal(card,b.dataset.letter,true); score(); }); });
+  var s=saved[card.dataset.q]; if(s) reveal(card,s[0],false);
+});
+score();
+})();
+</script>
+</body>
+</html>

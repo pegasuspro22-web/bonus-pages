@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Question Bank, Writing Set 10 — ParaPathways Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12141F; --paper:#EFEDE4; --surface:#FFFFFF;
+  --navy:#131C47; --navy-2:#1E2C6B; --navy-ink:#ffffff; --gold:#D6A61E; --gold-ink:#1B1500;
+  --line:#D3CFC0; --line-strong:#B7B29E;
+  --muted:#3E4155; --muted-2:#6B6E82;
+  --brick:#B23A26; --brick-ink:#ffffff;
+  --shadow: 0 2px 4px rgba(18,20,31,.06), 0 16px 32px -18px rgba(18,20,31,.28);
+  --radius: 10px;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:"Work Sans",system-ui,sans-serif; font-size:16.5px; line-height:1.6; padding-inline:20px;}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.01em; text-wrap:balance; margin:0; color:var(--ink);}
+.eyebrow,.btn,.stat-num,.step-label,.section-tag{font-family:"Barlow Condensed",system-ui,sans-serif;}
+.mono,.stat-num,.subject-chip b{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums;}
+a{color:inherit;}
+.shell{max-width:640px; margin:0 auto; padding-block:0 56px;}
+.topbar{display:flex; align-items:center; gap:10px; padding-block:18px; margin-bottom:0;}
+.topbar .mark{width:30px; height:30px; flex:none;}
+.topbar .brand{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; color:var(--navy);}
+.topbar .brand-sub{font-family:"Work Sans",sans-serif; font-size:.82rem; color:var(--muted-2);}
+.back-link{display:inline-block; margin:18px 0; font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.02em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.4em .9em; border-radius:5px; text-decoration:none;}
+.hero{background:var(--navy); color:var(--navy-ink); margin-top:8px; padding:32px 24px 44px; border-radius:14px; border-bottom:5px solid var(--gold);}
+.eyebrow{display:inline-flex; align-items:center; gap:.5em; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.3em .8em; border-radius:4px;}
+.hero h1{font-size:clamp(2.1rem,7vw,2.85rem); line-height:1.05; margin-top:.7rem; max-width:19ch; color:#fff;}
+.hero p.lede{margin-top:.9rem; color:#D9DDF2; font-size:1.1rem; max-width:42ch; font-weight:400;}
+.vitals{margin:-24px 10px 0; background:var(--surface); border:2px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; position:relative; z-index:2;}
+.vitals-head{padding:10px 18px; background:var(--ink); color:#fff;}
+.vitals-head .label{font-family:"Barlow Condensed",sans-serif; font-size:.85rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;}
+.vitals-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+.vitals-grid .cell{padding:16px 10px; border-right:1px solid var(--line); border-top:1px solid var(--line); text-align:center;}
+.vitals-grid .cell:nth-child(4n){border-right:none;}
+.vitals-grid .cell:nth-child(-n+4){border-top:none;}
+.stat-num{font-size:2rem; font-weight:700; color:var(--navy); line-height:1; display:block;}
+.stat-label{margin-top:6px; font-family:"Work Sans",sans-serif; font-size:.72rem; color:var(--muted); line-height:1.3; text-transform:uppercase; letter-spacing:.02em; font-weight:600;}
+.section-tag{display:inline-flex; align-items:center; gap:.5em; margin-top:48px; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--navy); padding:.4em .9em; border-radius:4px;}
+h2.section-title{margin-top:14px; font-size:1.7rem;}
+.chart{margin-top:18px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.chart-row{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:20px 20px; align-items:start;}
+.chart-row + .chart-row{border-top:1px solid var(--line);}
+.chart-row .idx{width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem;}
+.chart-row .step-label{font-weight:700; font-size:1.12rem; margin:0 0 .3rem; text-transform:none; font-family:"Work Sans",sans-serif; color:var(--ink);}
+.chart-row p{margin:0; color:var(--muted); font-size:.98rem;}
+.cta-row{margin:14px 20px 20px; display:flex; flex-wrap:wrap; gap:10px;}
+.btn{display:inline-flex; align-items:center; gap:.55em; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.02em; text-transform:uppercase; padding:.7em 1.3em; border-radius:6px; text-decoration:none; border:2px solid transparent;}
+.btn-navy{background:var(--navy); color:#fff;}
+.btn-gold{background:var(--gold); color:var(--gold-ink);}
+.btn-brick{background:var(--brick); color:var(--brick-ink);}
+.btn-ghost{background:#fff; color:var(--navy); border-color:var(--ink);}
+.subject-chip{margin:0 20px 20px; display:inline-block; font-family:"Work Sans",sans-serif; font-size:.85rem; color:var(--ink); background:#fff; border:2px dashed var(--brick); border-radius:6px; padding:.55em .8em;}
+.alt-path{margin-top:22px; padding:16px 18px; border:2px solid var(--line-strong); color:var(--muted); font-size:.95rem; background:var(--surface); border-radius:var(--radius);}
+.alt-path b{color:var(--ink);}
+.todo{display:inline-block; margin:0 20px 14px; font-size:.8rem; font-weight:700; color:var(--brick); font-family:"IBM Plex Mono",monospace;}
+.soon{margin-top:28px; padding:32px 22px; text-align:center; border:2px dashed var(--line-strong); border-radius:var(--radius); background:var(--surface); color:var(--muted);}
+.soon b{color:var(--ink); display:block; margin-bottom:.4em; font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; text-transform:uppercase;}
+.hub-card{margin-top:22px; padding:22px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.hub-card h3{font-size:1.35rem;}
+.hub-card p{color:var(--muted); font-size:.98rem; margin:.6rem 0 0; font-family:"Work Sans",sans-serif; text-transform:none;}
+.hub-card .cta-row{margin:16px 0 0; padding:0;}
+footer{margin-top:52px; padding-top:22px; border-top:2px solid var(--ink); color:var(--muted-2); font-size:.82rem;}
+footer p{margin:.25em 0;}
+@media (max-width:520px){
+  .vitals-grid{grid-template-columns:repeat(2,1fr);}
+  .vitals-grid .cell:nth-child(2n){border-right:none;}
+  .vitals-grid .cell:nth-child(-n+2){border-top:none;}
+  .vitals-grid .cell:nth-child(3),.vitals-grid .cell:nth-child(4){border-top:1px solid var(--line);}
+}
+
+:root{--ok:#1D6B3F; --ok-soft:#E4F2EA; --bad:#B3402A; --bad-soft:#FBE9E4;}
+.shell.wide{max-width:760px;}
+.card-list{display:flex; flex-direction:column; gap:12px; margin-top:18px;}
+.tcard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); text-decoration:none;}
+.tcard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.tcard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.tcard .go{flex:none; font-family:"Work Sans",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px;}
+.note{margin-top:22px; padding:14px 16px; border-left:3px solid var(--line-strong); background:var(--surface); border-radius:0 var(--radius) var(--radius) 0; color:var(--muted); font-size:.92rem;}
+.btn[disabled]{opacity:.45; cursor:not-allowed;}
+button.btn{cursor:pointer; font-family:"Work Sans",system-ui,sans-serif;}
+.panel{margin-top:22px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.panel h2{font-family:"Work Sans",sans-serif; font-size:1.05rem; margin:0 0 .6rem;}
+.panel p{margin:.5rem 0; color:var(--muted);}
+.panel ul{margin:.5rem 0 1rem; padding-left:1.2rem; color:var(--muted);}
+.gate{display:flex; gap:.7rem; align-items:flex-start; margin:14px 0 16px; font-size:.95rem;}
+.gate input{margin-top:.25rem; width:18px; height:18px; accent-color:var(--navy); flex:none;}
+.runbar{position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; margin-top:16px; background:var(--navy); color:#fff; border-radius:var(--radius); font-family:"Work Sans",sans-serif; font-size:.82rem; font-weight:600;}
+.runbar .mono{font-size:.9rem;}
+.bar{height:6px; border-radius:3px; background:var(--line); overflow:hidden;}
+.bar > i{display:block; height:100%; background:var(--navy-2);}
+.q{margin-top:18px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.q .qno{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--navy-2); font-weight:600; letter-spacing:.04em;}
+.q .qdom{font-family:"Work Sans",sans-serif; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); margin-left:.6rem;}
+.q .stem{margin:.6rem 0 .9rem; font-size:1.02rem; line-height:1.5;}
+.opt{display:flex; gap:.8rem; width:100%; text-align:left; align-items:flex-start; padding:.75rem .85rem; margin-top:.5rem; background:var(--paper); border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); cursor:pointer;}
+.opt .l{flex:none; width:1.7rem; height:1.7rem; border-radius:50%; border:1.5px solid var(--line-strong); display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--muted);}
+.opt .t{min-width:0; padding-top:.1rem; line-height:1.45;}
+.opt.sel{border-color:var(--navy); background:#E6E9F7;}
+.opt.sel .l{background:var(--navy); border-color:var(--navy); color:#fff;}
+.opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.secnav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap;}
+.secnav .mid{font-size:.82rem; color:var(--muted); font-family:"IBM Plex Mono",monospace;}
+.dots{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.dots button{width:2rem; height:2rem; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--muted); cursor:pointer;}
+.dots button.done{background:var(--navy); border-color:var(--navy); color:#fff;}
+.dots button.cur{outline:2px solid var(--gold); outline-offset:1px;}
+.score{margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+.score-top{padding:22px 20px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line);}
+.score-top .big{font-family:"IBM Plex Mono",monospace; font-size:2.6rem; font-weight:600; color:var(--navy); line-height:1;}
+.score-top .sub{color:var(--muted); font-size:.95rem; min-width:0;}
+.refline{position:relative; margin:18px 20px 6px; height:10px; border-radius:5px; background:var(--line);}
+.refline i{position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--navy-2);}
+.refline b{position:absolute; top:-5px; width:2px; height:20px; background:var(--gold);}
+.reflabel{margin:0 20px 18px; font-size:.78rem; color:var(--muted-2);}
+.dom{padding:0 20px 18px;}
+.dom-row{display:grid; grid-template-columns:minmax(0,1fr) 3.4rem; gap:4px 12px; margin-top:12px; font-size:.88rem;}
+.dom-row .n{font-family:"IBM Plex Mono",monospace; text-align:right; color:var(--navy); font-weight:600;}
+.dom-row .bar{grid-column:1 / -1;}
+.actions{display:flex; gap:10px; flex-wrap:wrap; padding:0 20px 22px;}
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-top:22px;}
+.tabs button{padding:.5em .9em; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); font:600 .82rem "Work Sans",sans-serif; cursor:pointer;}
+.tabs button[aria-pressed="true"]{background:var(--navy); color:#fff; border-color:var(--navy);}
+.rev .opt{cursor:default;}
+.rev .opt.right{border-color:var(--ok); background:var(--ok-soft);}
+.rev .opt.right .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.rev .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.rev .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.tag{display:inline-block; margin-left:.5rem; font:600 .68rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase;}
+.tag.ok{color:var(--ok);} .tag.bad{color:var(--bad);} .tag.skip{color:var(--muted-2);}
+.why{margin-top:14px; padding:14px 16px; border-radius:8px; background:#FBF1CF; border:1px solid #EBD6AE; font-size:.93rem;}
+.why h4{margin:0 0 .35rem; font:700 .72rem "Work Sans",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--gold);}
+.why p{margin:.3rem 0; color:var(--ink);}
+.why .others{margin-top:.6rem; padding-top:.6rem; border-top:1px dashed #E1C58E;}
+.why .others p{font-size:.9rem; color:var(--muted);}
+.why .others b{font-family:"IBM Plex Mono",monospace; color:var(--ink);}
+@media (max-width:520px){.q{padding:14px;} .runbar{font-size:.76rem;}}
+
+.callout{margin-top:26px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.callout.alert{border-color:var(--gold); background:#FBF1CF;}
+.callout h3{font-family:"Work Sans",sans-serif; font-size:1.1rem; margin:.4rem 0 0;}
+.callout p{margin:.6rem 0 0; color:var(--muted);}
+.feat{display:grid; grid-template-columns:28px 1fr; gap:12px; padding:14px 0; border-top:1px solid var(--line);}
+.feat:first-child{border-top:none; padding-top:0;}
+.feat .tick{width:24px; height:24px; border-radius:6px; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem;}
+.feat h3{font-family:"Work Sans",sans-serif; font-size:1rem; margin:0;}
+.feat p{margin:.2rem 0 0; color:var(--muted); font-size:.95rem;}
+.or{display:flex; align-items:center; gap:12px; margin:18px 0; color:var(--muted-2); font:600 .75rem "Work Sans",sans-serif; letter-spacing:.1em; text-transform:uppercase;}
+.or::before,.or::after{content:""; flex:1; height:1px; background:var(--line-strong);}
+.how{padding:20px; border-radius:var(--radius); border:1px solid var(--line); background:var(--surface);}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.how p{margin:0; color:var(--muted);}
+.how .cta-row{margin:14px 0 0;}
+.faq dt{font:600 1rem "Work Sans",sans-serif; margin-top:16px;}
+.faq dd{margin:.25rem 0 0; color:var(--muted);}
+.pk-head{margin-top:22px;}
+.pk-head .n{font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.06em; color:var(--navy-2); text-transform:uppercase;}
+.pk-head h2{font-family:"Work Sans",sans-serif; font-size:1.6rem; margin:.3rem 0 0;}
+.pcard{margin-top:16px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.pcard .qmeta{display:flex; gap:.7rem; align-items:baseline; font:600 .72rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--muted-2);}
+.pcard .qmeta .num{font-family:"IBM Plex Mono",monospace; color:var(--navy-2);}
+.pcard .qtext{margin:.6rem 0 .8rem; font-size:1.02rem; line-height:1.5;}
+.pcard .opt{cursor:pointer;}
+.pcard.answered .opt{cursor:default;}
+.pcard.answered .opt.correct{border-color:var(--ok); background:var(--ok-soft);}
+.pcard.answered .opt.correct .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.pcard.answered .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.pcard.answered .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.verdict{font:700 .78rem "Work Sans",sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-top:14px;}
+.verdict.good{color:var(--ok);} .verdict.bad{color:var(--bad);}
+.area-nav{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px;}
+.area-nav .btn{flex:1 1 30%; justify-content:center; text-align:center;}
+#score-readout{margin-left:auto; font:600 .75rem "IBM Plex Mono",monospace;}
+.acard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.acard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.acard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.acard .prog{font:600 .75rem "IBM Plex Mono",monospace; color:var(--navy-2);}
+.acard .go{flex:none; font:600 .8rem "Work Sans",sans-serif; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px; text-decoration:none;}
+.linkbtn{background:none; border:none; padding:0; font:600 .78rem "Work Sans",sans-serif; letter-spacing:.04em; color:var(--muted); text-decoration:underline; cursor:pointer;}
+
+:root{--correct:#1D6B3F; --incorrect:#B23A26; --correct-soft:#E3F1E8; --incorrect-soft:#F8E4E0; --muted-2:#6B6E82;}
+.btn-teal{background:var(--navy); color:#fff;}
+.callout.alert{background:#FBF1CF; border-color:var(--gold);}
+.tcard h3,.acard h3{font-size:1.2rem; text-transform:uppercase;}
+.tcard p,.acard p{font-family:"Work Sans",sans-serif; text-transform:none;}
+.tcard .go,.acard .go{font-family:"Barlow Condensed",sans-serif; font-size:1rem;}
+.why h4{color:var(--brick);}
+.why .others{border-top-color:#D8C27A;}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.bonusban{background:var(--navy); color:#fff; border:3px solid var(--gold); border-radius:var(--radius); padding:20px 18px; margin:22px 0; text-align:center; box-shadow:0 8px 22px -12px rgba(19,28,71,.55);}
+.bonusban .free{display:inline-block; background:var(--gold); color:var(--gold-ink); font-family:"Barlow Condensed",sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:1rem; padding:3px 12px; border-radius:999px; margin-bottom:10px;}
+.bonusban h2{color:#fff; font-size:1.9rem; line-height:1.05; margin:0 0 8px;}
+.bonusban p{color:#E6E9F7; margin:0 auto 16px; max-width:34ch;}
+.bonusban .bigbtn{display:block; background:var(--gold); color:var(--gold-ink); text-decoration:none; font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.03em; font-size:1.35rem; padding:15px 12px; border-radius:8px;}
+.bonusban .bigbtn:hover,.bonusban .bigbtn:focus-visible{background:#fff; outline:3px solid var(--gold);}
+</style>
+</head>
+<body>
+<div class="shell wide">
+
+  <div class="topbar">
+    <svg class="mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <rect width="30" height="30" rx="5" fill="#131C47"/>
+      <path d="M7 22L13 15L17 19L23 10" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 9.5H23.5V14.5" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand">ParaPathways Study Suite</span>
+    <span class="brand-sub">— Digital Companion</span>
+  </div>
+
+  <a href="./" class="back-link">← All sets</a>
+  <div class="runbar"><span>PARAPATHWAYS QUESTION BANK</span><span id="score-readout"></span></div>
+  <div class="pk-head"><div class="n">Writing · Set 10 of 12 · 25 questions</div><h2>Writing, Set 10</h2></div>
+  
+<div class="pcard" data-q="1">
+  <div class="qmeta"><span class="num">Q1</span><span>Supporting a reluctant writer</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student says, "I can't think of anything to write." What should a paraprofessional do first?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Talk with the student about topics they enjoy and list ideas together</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Tell the student to write anything at all just to fill up the page quickly</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Write the first paragraph for the student</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Give the student a topic and walk away</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>Brainstorming together helps the student find ideas they care about.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>Filling the page without ideas does not build writing skills.</p><p><b>C. </b>Writing for the student takes away the learning.</p><p><b>D. </b>Walking away removes needed support.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="2">
+  <div class="qmeta"><span class="num">Q2</span><span>Sentence starters</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">How do sentence starters such as "I think..." and "One reason is..." help students?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">They make writing harder</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">They replace the student's own ideas with the teacher's ideas</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">They are only for advanced writers</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">They give structure so students can begin writing</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Starters scaffold the writing while students supply their own ideas.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Starters usually make writing easier to begin.</p><p><b>B. </b>Students still provide the ideas.</p><p><b>C. </b>Starters especially help developing writers.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="3">
+  <div class="qmeta"><span class="num">Q3</span><span>Feedback on writing</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Which comment is most helpful on a student's draft?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">"Do it over from the beginning, and try harder this time."</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">"Good."</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">"This needs a lot more work before it will be ready to hand in."</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">"Your opening question grabs attention. Can you add an example in paragraph two?"</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Specific praise plus a clear next step helps the student improve.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Do it over is discouraging and gives no direction.</p><p><b>B. </b>Good gives no specific guidance.</p><p><b>C. </b>This needs work does not say what to change.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="4">
+  <div class="qmeta"><span class="num">Q4</span><span>Supporting English learners in writing</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">An English learner has strong ideas but limited English vocabulary. Which support helps most?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Having another student write it for her</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">A word bank of key vocabulary for the topic</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Requiring the student to write without any help</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Telling the student to write only one word</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>A word bank gives access to words the student needs to express ideas.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Having someone else write it removes her learning.</p><p><b>C. </b>Removing support makes the task much harder.</p><p><b>D. </b>One word does not let the student share her ideas.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="5">
+  <div class="qmeta"><span class="num">Q5</span><span>Handwriting vs. ideas</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student has messy handwriting but creative ideas. What should a paraprofessional focus on during a story-writing lesson?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Only fixing the handwriting so that the final copy looks neat and clean</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Having the student copy the teacher's story</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Helping the student develop and organize ideas, as the lesson intends</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Telling the student the ideas do not matter</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>The lesson's goal is ideas and organization, so support should match that goal.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Handwriting is not the focus of this lesson.</p><p><b>B. </b>Copying does not develop the student's own writing.</p><p><b>D. </b>Ideas are central to story writing.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="6">
+  <div class="qmeta"><span class="num">Q6</span><span>Modeling writing</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A paraprofessional writes a sample paragraph in front of students and thinks aloud. What is the purpose?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">To model how a writer plans and makes decisions</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">To avoid teaching the skill</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">To show students how fast adults write</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">To finish the assignment for students</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>Thinking aloud while writing shows students the writer's process.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>Modeling is a way of teaching the skill.</p><p><b>C. </b>Speed is not the purpose.</p><p><b>D. </b>Students still complete their own work.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="7">
+  <div class="qmeta"><span class="num">Q7</span><span>Accommodations</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student's plan allows dictating ideas to an adult. During a writing task, what should the paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Write down the student's words exactly as spoken</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Improve the student's ideas while writing them down</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Tell the student what to say</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Refuse because everyone must write by hand</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>The accommodation is scribing the student's own words accurately.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>Changing the ideas goes beyond the accommodation.</p><p><b>C. </b>The ideas must come from the student.</p><p><b>D. </b>Accommodations in the plan must be followed.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="8">
+  <div class="qmeta"><span class="num">Q8</span><span>Graphic organizer use</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student's essay ideas are jumbled. Which tool should a paraprofessional suggest?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">A calculator</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">A dictionary to look up the spelling of each word</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">A spelling list</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">A graphic organizer to sort ideas into sections</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Organizers help students group and order ideas.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>A calculator is for math.</p><p><b>B. </b>A dictionary helps with words, not organization.</p><p><b>C. </b>A spelling list does not organize ideas.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="9">
+  <div class="qmeta"><span class="num">Q9</span><span>Encouraging revision</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student says, "My first draft is perfect. I don't need to change anything." What is the best response?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">"You're right, don't change anything."</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">"Let's read it together and look for one place to add more detail."</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">"It's terrible, start over."</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">"I'll fix the parts that need work for you, so you don't have to worry about it."</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>A focused, positive suggestion encourages the student to revise.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Every draft can be improved.</p><p><b>C. </b>Harsh criticism discourages the student.</p><p><b>D. </b>Fixing it for the student removes the learning.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="10">
+  <div class="qmeta"><span class="num">Q10</span><span>Spelling support</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student often misspells words with the same pattern. What should a paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Ban the student from using those words</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Correct every misspelled word on the page without explaining the pattern</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Tell the student spelling does not matter</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Note the pattern and share it with the teacher, then practice it as directed</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Identifying the pattern helps the teacher plan targeted practice.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Avoiding words limits the student's writing.</p><p><b>B. </b>Correcting without explanation does not teach the pattern.</p><p><b>C. </b>Spelling matters for clear communication.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="11">
+  <div class="qmeta"><span class="num">Q11</span><span>Building independence</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student asks a paraprofessional to spell every word. What is the best long-term strategy?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Tell the student to use only short, easy words that he already knows how to spell</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Refuse to help at all</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Encourage the student to try spelling it first, then check together</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Spell every word for the student forever</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Trying first, then checking, builds independence and skill.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Limiting words limits expression.</p><p><b>B. </b>Refusing all help is unsupportive.</p><p><b>D. </b>Spelling everything creates dependence.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="12">
+  <div class="qmeta"><span class="num">Q12</span><span>Writing conference</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">During a writing conference, who should do most of the talking about the writing?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">No one; it is silent</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">The paraprofessional</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Another student</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">The student</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Conferences work best when students explain their thinking and choices.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Conferences involve conversation.</p><p><b>B. </b>The adult should guide, not dominate.</p><p><b>C. </b>Conferences are between the writer and the adult.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="13">
+  <div class="qmeta"><span class="num">Q13</span><span>Positive environment</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Why should a paraprofessional point out strengths in a student's writing?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">It is only to make the student happy</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">It replaces all feedback</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">It means the student has nothing to improve</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">It builds confidence and shows what to keep doing</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Naming strengths reinforces good habits and motivates students.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Praise also teaches what works.</p><p><b>B. </b>Strengths are shared along with suggestions.</p><p><b>C. </b>Every writer can improve.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="14">
+  <div class="qmeta"><span class="num">Q14</span><span>Following the teacher's lesson plan</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">The teacher's lesson is on writing topic sentences. A student wants help with a poem instead. What should the paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Tell the student poems are not real writing</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">End the lesson early</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Support the topic-sentence lesson and suggest the poem for free writing time</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Switch the lesson to poetry for the student without asking the teacher first</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Paraprofessionals follow the teacher's plan while respecting the student's interests.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Poetry is valuable writing.</p><p><b>B. </b>Ending the lesson ignores the teacher's plan.</p><p><b>D. </b>Changing the lesson goes beyond the paraprofessional's role.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="15">
+  <div class="qmeta"><span class="num">Q15</span><span>Assistive technology</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student with fine-motor difficulties may use a keyboard for writing, according to his plan. What should the paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Help set up the keyboard and let the student type his work</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Make the student write by hand anyway</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Remove the writing assignment</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Type the work for the student without his input</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>Supporting the planned accommodation lets the student show his skills.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>The plan allows typing, so it should be followed.</p><p><b>C. </b>The student still completes the assignment.</p><p><b>D. </b>The student should do the typing and thinking.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="16">
+  <div class="qmeta"><span class="num">Q16</span><span>Chunking assignments</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student is overwhelmed by a five-paragraph essay. Which support is most helpful?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Tell the student to finish it all at once</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Write four of the paragraphs for the student</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Break the essay into smaller steps, one paragraph at a time</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Remove the essay assignment</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Breaking a big task into steps makes it manageable.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Doing it all at once adds to the overwhelm.</p><p><b>B. </b>Writing the paragraphs does the work for the student.</p><p><b>D. </b>Removing the assignment removes learning.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="17">
+  <div class="qmeta"><span class="num">Q17</span><span>Using mentor texts</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A paraprofessional shows students a strong example paragraph before they write. What is this example called?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">A mentor text</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">A spelling test</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">A glossary</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">A rubric score</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>A mentor text is a model of good writing students can learn from.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>A spelling test checks spelling.</p><p><b>C. </b>A glossary lists word meanings.</p><p><b>D. </b>A rubric score is a grade, not an example.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="18">
+  <div class="qmeta"><span class="num">Q18</span><span>Rubrics</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">How does a rubric help students with writing?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">It lists spelling words</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">It tells students exactly what topic they have to write about</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">It shows clearly what a strong piece of writing includes</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">It replaces the need to write</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Rubrics describe the expectations for quality writing.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>A rubric is not a spelling list.</p><p><b>B. </b>A rubric describes quality, not the topic.</p><p><b>D. </b>Students still need to write.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="19">
+  <div class="qmeta"><span class="num">Q19</span><span>Oral rehearsal</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Before writing, a paraprofessional has a student say each sentence aloud. Why?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">It replaces the writing</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">It wastes writing time</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Saying it first helps the student organize and form complete sentences</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">It tests whether the student can spell each word before writing it down</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Oral rehearsal helps students plan sentences before writing them.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>The student still writes afterward.</p><p><b>B. </b>Rehearsal supports better writing.</p><p><b>D. </b>Spelling is not being tested.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="20">
+  <div class="qmeta"><span class="num">Q20</span><span>Respecting student ownership</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A paraprofessional thinks a student's story would be better with a different ending. What should the paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Rewrite the ending without telling the student</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Tell the student the story is wrong</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Ignore the story completely</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Ask questions that help the student consider ending options</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Guiding questions help the student improve while keeping ownership.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Rewriting it removes the student's ownership.</p><p><b>B. </b>Stories are not right or wrong in that way.</p><p><b>C. </b>Ignoring it misses a teaching opportunity.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="21">
+  <div class="qmeta"><span class="num">Q21</span><span>Editing support</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student's paragraph has many errors. Which approach is best?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Rewrite the paragraph correctly for the student</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">Focus on one or two types of errors at a time</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Mark every single error in red at once</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Ignore all the errors</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Focusing on a few error types keeps editing manageable and teaches skills.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Rewriting it removes the student's learning.</p><p><b>C. </b>Too many marks at once can overwhelm and discourage.</p><p><b>D. </b>Ignoring errors misses learning chances.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="22">
+  <div class="qmeta"><span class="num">Q22</span><span>Writing confidence</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student is afraid to share her writing with the group. What should the paraprofessional do first?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Tell her she must not be a good writer</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Make her read in front of the whole class right away</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Read her writing to the class without asking</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Let her share with just the paraprofessional or one partner</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Sharing in a small, safe setting builds confidence.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>This is hurtful and untrue.</p><p><b>B. </b>Forcing it right away can increase anxiety.</p><p><b>C. </b>Sharing without permission breaks trust.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="23">
+  <div class="qmeta"><span class="num">Q23</span><span>Clear directions</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A student is confused about a writing assignment. What should a paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Tell the student to figure it out alone</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Repeat the same directions again, only louder and more slowly this time</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Skip the assignment for the student</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Restate the directions simply and check for understanding</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Simplifying the directions and checking understanding helps the student begin.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Leaving the student confused is unhelpful.</p><p><b>B. </b>Volume does not make directions clearer.</p><p><b>C. </b>Skipping the assignment removes learning.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="24">
+  <div class="qmeta"><span class="num">Q24</span><span>Reporting progress</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">A paraprofessional notices a student's writing has improved greatly. What should the paraprofessional do?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Share the observation and examples with the teacher</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Post the student's work online without permission</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Tell other parents</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Keep it a secret</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>Sharing progress with the teacher helps plan and celebrate growth.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>Posting student work without permission breaks privacy.</p><p><b>C. </b>Student information is shared with the teacher, not other parents.</p><p><b>D. </b>The teacher should know about progress.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="25">
+  <div class="qmeta"><span class="num">Q25</span><span>Motivating writers</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Which writing prompt is most likely to motivate a reluctant writer?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">"Copy this paragraph exactly."</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">"Write five pages about the history of paper."</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">"Write a list of spelling words."</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">"Write about something you love to do."</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>A topic connected to the student's interests builds motivation.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Copying is not original writing.</p><p><b>B. </b>A long, unfamiliar topic can discourage a reluctant writer.</p><p><b>C. </b>A spelling list is not motivating writing.</p></div></div>
+  </div>
+</div>
+  <div class="area-nav"><a class="btn btn-ghost" href="writing-09.html">← Previous set</a><a class="btn btn-ghost" href="./">All sets</a><a class="btn btn-navy" href="writing-11.html">Next set →</a></div>
+
+  <footer>
+    <p>Not affiliated with, endorsed by, or sponsored by Educational Testing Service (ETS), the owner of the ParaPathways assessment.</p>
+    <p>© 2026 CLEAR Thinking Guides. All rights reserved.</p>
+  </footer>
+</div>
+<script>
+(function(){
+var KEY="parapathways-qb:writing-10", saved={};
+try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ saved={}; }
+var cards=document.querySelectorAll('.pcard'), TOTAL=cards.length;
+function score(){ var a=0,c=0; cards.forEach(function(k){ if(k.classList.contains('answered')){a++; if(k.dataset.ok==='1')c++;} });
+  document.getElementById('score-readout').textContent=a+' / '+TOTAL+' answered'+(a?'  ·  '+c+' correct':''); }
+function reveal(card,letter,persist){
+  if(card.classList.contains('answered')) return;
+  var opt=card.querySelector('button.opt[data-letter="'+letter+'"]'); if(!opt) return;
+  card.classList.add('answered'); var ok=opt.dataset.correct==='1'; card.dataset.ok=ok?'1':'0';
+  opt.classList.add(ok?'correct':'wrong');
+  if(!ok){ var r=card.querySelector('button.opt[data-correct="1"]'); if(r) r.classList.add('correct'); }
+  var res=card.querySelector('.result'); res.hidden=false;
+  var v=res.querySelector('.verdict'); v.textContent=ok?'Correct':'Not quite'; v.className='verdict '+(ok?'good':'bad');
+  if(persist){ saved[card.dataset.q]=[letter,ok?1:0]; try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} }
+}
+cards.forEach(function(card){
+  card.querySelectorAll('button.opt').forEach(function(b){ b.addEventListener('click',function(){ reveal(card,b.dataset.letter,true); score(); }); });
+  var s=saved[card.dataset.q]; if(s) reveal(card,s[0],false);
+});
+score();
+})();
+</script>
+</body>
+</html>

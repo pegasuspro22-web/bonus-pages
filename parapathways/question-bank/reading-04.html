@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Question Bank, Reading Set 4 — ParaPathways Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12141F; --paper:#EFEDE4; --surface:#FFFFFF;
+  --navy:#131C47; --navy-2:#1E2C6B; --navy-ink:#ffffff; --gold:#D6A61E; --gold-ink:#1B1500;
+  --line:#D3CFC0; --line-strong:#B7B29E;
+  --muted:#3E4155; --muted-2:#6B6E82;
+  --brick:#B23A26; --brick-ink:#ffffff;
+  --shadow: 0 2px 4px rgba(18,20,31,.06), 0 16px 32px -18px rgba(18,20,31,.28);
+  --radius: 10px;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:"Work Sans",system-ui,sans-serif; font-size:16.5px; line-height:1.6; padding-inline:20px;}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.01em; text-wrap:balance; margin:0; color:var(--ink);}
+.eyebrow,.btn,.stat-num,.step-label,.section-tag{font-family:"Barlow Condensed",system-ui,sans-serif;}
+.mono,.stat-num,.subject-chip b{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums;}
+a{color:inherit;}
+.shell{max-width:640px; margin:0 auto; padding-block:0 56px;}
+.topbar{display:flex; align-items:center; gap:10px; padding-block:18px; margin-bottom:0;}
+.topbar .mark{width:30px; height:30px; flex:none;}
+.topbar .brand{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; color:var(--navy);}
+.topbar .brand-sub{font-family:"Work Sans",sans-serif; font-size:.82rem; color:var(--muted-2);}
+.back-link{display:inline-block; margin:18px 0; font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.02em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.4em .9em; border-radius:5px; text-decoration:none;}
+.hero{background:var(--navy); color:var(--navy-ink); margin-top:8px; padding:32px 24px 44px; border-radius:14px; border-bottom:5px solid var(--gold);}
+.eyebrow{display:inline-flex; align-items:center; gap:.5em; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold); padding:.3em .8em; border-radius:4px;}
+.hero h1{font-size:clamp(2.1rem,7vw,2.85rem); line-height:1.05; margin-top:.7rem; max-width:19ch; color:#fff;}
+.hero p.lede{margin-top:.9rem; color:#D9DDF2; font-size:1.1rem; max-width:42ch; font-weight:400;}
+.vitals{margin:-24px 10px 0; background:var(--surface); border:2px solid var(--ink); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; position:relative; z-index:2;}
+.vitals-head{padding:10px 18px; background:var(--ink); color:#fff;}
+.vitals-head .label{font-family:"Barlow Condensed",sans-serif; font-size:.85rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;}
+.vitals-grid{display:grid; grid-template-columns:repeat(4,1fr);}
+.vitals-grid .cell{padding:16px 10px; border-right:1px solid var(--line); border-top:1px solid var(--line); text-align:center;}
+.vitals-grid .cell:nth-child(4n){border-right:none;}
+.vitals-grid .cell:nth-child(-n+4){border-top:none;}
+.stat-num{font-size:2rem; font-weight:700; color:var(--navy); line-height:1; display:block;}
+.stat-label{margin-top:6px; font-family:"Work Sans",sans-serif; font-size:.72rem; color:var(--muted); line-height:1.3; text-transform:uppercase; letter-spacing:.02em; font-weight:600;}
+.section-tag{display:inline-flex; align-items:center; gap:.5em; margin-top:48px; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--navy); padding:.4em .9em; border-radius:4px;}
+h2.section-title{margin-top:14px; font-size:1.7rem;}
+.chart{margin-top:18px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.chart-row{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:20px 20px; align-items:start;}
+.chart-row + .chart-row{border-top:1px solid var(--line);}
+.chart-row .idx{width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem;}
+.chart-row .step-label{font-weight:700; font-size:1.12rem; margin:0 0 .3rem; text-transform:none; font-family:"Work Sans",sans-serif; color:var(--ink);}
+.chart-row p{margin:0; color:var(--muted); font-size:.98rem;}
+.cta-row{margin:14px 20px 20px; display:flex; flex-wrap:wrap; gap:10px;}
+.btn{display:inline-flex; align-items:center; gap:.55em; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.02em; text-transform:uppercase; padding:.7em 1.3em; border-radius:6px; text-decoration:none; border:2px solid transparent;}
+.btn-navy{background:var(--navy); color:#fff;}
+.btn-gold{background:var(--gold); color:var(--gold-ink);}
+.btn-brick{background:var(--brick); color:var(--brick-ink);}
+.btn-ghost{background:#fff; color:var(--navy); border-color:var(--ink);}
+.subject-chip{margin:0 20px 20px; display:inline-block; font-family:"Work Sans",sans-serif; font-size:.85rem; color:var(--ink); background:#fff; border:2px dashed var(--brick); border-radius:6px; padding:.55em .8em;}
+.alt-path{margin-top:22px; padding:16px 18px; border:2px solid var(--line-strong); color:var(--muted); font-size:.95rem; background:var(--surface); border-radius:var(--radius);}
+.alt-path b{color:var(--ink);}
+.todo{display:inline-block; margin:0 20px 14px; font-size:.8rem; font-weight:700; color:var(--brick); font-family:"IBM Plex Mono",monospace;}
+.soon{margin-top:28px; padding:32px 22px; text-align:center; border:2px dashed var(--line-strong); border-radius:var(--radius); background:var(--surface); color:var(--muted);}
+.soon b{color:var(--ink); display:block; margin-bottom:.4em; font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; text-transform:uppercase;}
+.hub-card{margin-top:22px; padding:22px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow);}
+.hub-card h3{font-size:1.35rem;}
+.hub-card p{color:var(--muted); font-size:.98rem; margin:.6rem 0 0; font-family:"Work Sans",sans-serif; text-transform:none;}
+.hub-card .cta-row{margin:16px 0 0; padding:0;}
+footer{margin-top:52px; padding-top:22px; border-top:2px solid var(--ink); color:var(--muted-2); font-size:.82rem;}
+footer p{margin:.25em 0;}
+@media (max-width:520px){
+  .vitals-grid{grid-template-columns:repeat(2,1fr);}
+  .vitals-grid .cell:nth-child(2n){border-right:none;}
+  .vitals-grid .cell:nth-child(-n+2){border-top:none;}
+  .vitals-grid .cell:nth-child(3),.vitals-grid .cell:nth-child(4){border-top:1px solid var(--line);}
+}
+
+:root{--ok:#1D6B3F; --ok-soft:#E4F2EA; --bad:#B3402A; --bad-soft:#FBE9E4;}
+.shell.wide{max-width:760px;}
+.card-list{display:flex; flex-direction:column; gap:12px; margin-top:18px;}
+.tcard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); text-decoration:none;}
+.tcard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.tcard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.tcard .go{flex:none; font-family:"Work Sans",sans-serif; font-weight:600; font-size:.8rem; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px;}
+.note{margin-top:22px; padding:14px 16px; border-left:3px solid var(--line-strong); background:var(--surface); border-radius:0 var(--radius) var(--radius) 0; color:var(--muted); font-size:.92rem;}
+.btn[disabled]{opacity:.45; cursor:not-allowed;}
+button.btn{cursor:pointer; font-family:"Work Sans",system-ui,sans-serif;}
+.panel{margin-top:22px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.panel h2{font-family:"Work Sans",sans-serif; font-size:1.05rem; margin:0 0 .6rem;}
+.panel p{margin:.5rem 0; color:var(--muted);}
+.panel ul{margin:.5rem 0 1rem; padding-left:1.2rem; color:var(--muted);}
+.gate{display:flex; gap:.7rem; align-items:flex-start; margin:14px 0 16px; font-size:.95rem;}
+.gate input{margin-top:.25rem; width:18px; height:18px; accent-color:var(--navy); flex:none;}
+.runbar{position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; margin-top:16px; background:var(--navy); color:#fff; border-radius:var(--radius); font-family:"Work Sans",sans-serif; font-size:.82rem; font-weight:600;}
+.runbar .mono{font-size:.9rem;}
+.bar{height:6px; border-radius:3px; background:var(--line); overflow:hidden;}
+.bar > i{display:block; height:100%; background:var(--navy-2);}
+.q{margin-top:18px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.q .qno{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--navy-2); font-weight:600; letter-spacing:.04em;}
+.q .qdom{font-family:"Work Sans",sans-serif; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); margin-left:.6rem;}
+.q .stem{margin:.6rem 0 .9rem; font-size:1.02rem; line-height:1.5;}
+.opt{display:flex; gap:.8rem; width:100%; text-align:left; align-items:flex-start; padding:.75rem .85rem; margin-top:.5rem; background:var(--paper); border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); cursor:pointer;}
+.opt .l{flex:none; width:1.7rem; height:1.7rem; border-radius:50%; border:1.5px solid var(--line-strong); display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--muted);}
+.opt .t{min-width:0; padding-top:.1rem; line-height:1.45;}
+.opt.sel{border-color:var(--navy); background:#E6E9F7;}
+.opt.sel .l{background:var(--navy); border-color:var(--navy); color:#fff;}
+.opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.secnav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap;}
+.secnav .mid{font-size:.82rem; color:var(--muted); font-family:"IBM Plex Mono",monospace;}
+.dots{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.dots button{width:2rem; height:2rem; border-radius:6px; border:1px solid var(--line-strong); background:var(--surface); font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--muted); cursor:pointer;}
+.dots button.done{background:var(--navy); border-color:var(--navy); color:#fff;}
+.dots button.cur{outline:2px solid var(--gold); outline-offset:1px;}
+.score{margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+.score-top{padding:22px 20px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line);}
+.score-top .big{font-family:"IBM Plex Mono",monospace; font-size:2.6rem; font-weight:600; color:var(--navy); line-height:1;}
+.score-top .sub{color:var(--muted); font-size:.95rem; min-width:0;}
+.refline{position:relative; margin:18px 20px 6px; height:10px; border-radius:5px; background:var(--line);}
+.refline i{position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--navy-2);}
+.refline b{position:absolute; top:-5px; width:2px; height:20px; background:var(--gold);}
+.reflabel{margin:0 20px 18px; font-size:.78rem; color:var(--muted-2);}
+.dom{padding:0 20px 18px;}
+.dom-row{display:grid; grid-template-columns:minmax(0,1fr) 3.4rem; gap:4px 12px; margin-top:12px; font-size:.88rem;}
+.dom-row .n{font-family:"IBM Plex Mono",monospace; text-align:right; color:var(--navy); font-weight:600;}
+.dom-row .bar{grid-column:1 / -1;}
+.actions{display:flex; gap:10px; flex-wrap:wrap; padding:0 20px 22px;}
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-top:22px;}
+.tabs button{padding:.5em .9em; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); font:600 .82rem "Work Sans",sans-serif; cursor:pointer;}
+.tabs button[aria-pressed="true"]{background:var(--navy); color:#fff; border-color:var(--navy);}
+.rev .opt{cursor:default;}
+.rev .opt.right{border-color:var(--ok); background:var(--ok-soft);}
+.rev .opt.right .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.rev .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.rev .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.tag{display:inline-block; margin-left:.5rem; font:600 .68rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase;}
+.tag.ok{color:var(--ok);} .tag.bad{color:var(--bad);} .tag.skip{color:var(--muted-2);}
+.why{margin-top:14px; padding:14px 16px; border-radius:8px; background:#FBF1CF; border:1px solid #EBD6AE; font-size:.93rem;}
+.why h4{margin:0 0 .35rem; font:700 .72rem "Work Sans",sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--gold);}
+.why p{margin:.3rem 0; color:var(--ink);}
+.why .others{margin-top:.6rem; padding-top:.6rem; border-top:1px dashed #E1C58E;}
+.why .others p{font-size:.9rem; color:var(--muted);}
+.why .others b{font-family:"IBM Plex Mono",monospace; color:var(--ink);}
+@media (max-width:520px){.q{padding:14px;} .runbar{font-size:.76rem;}}
+
+.callout{margin-top:26px; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.callout.alert{border-color:var(--gold); background:#FBF1CF;}
+.callout h3{font-family:"Work Sans",sans-serif; font-size:1.1rem; margin:.4rem 0 0;}
+.callout p{margin:.6rem 0 0; color:var(--muted);}
+.feat{display:grid; grid-template-columns:28px 1fr; gap:12px; padding:14px 0; border-top:1px solid var(--line);}
+.feat:first-child{border-top:none; padding-top:0;}
+.feat .tick{width:24px; height:24px; border-radius:6px; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem;}
+.feat h3{font-family:"Work Sans",sans-serif; font-size:1rem; margin:0;}
+.feat p{margin:.2rem 0 0; color:var(--muted); font-size:.95rem;}
+.or{display:flex; align-items:center; gap:12px; margin:18px 0; color:var(--muted-2); font:600 .75rem "Work Sans",sans-serif; letter-spacing:.1em; text-transform:uppercase;}
+.or::before,.or::after{content:""; flex:1; height:1px; background:var(--line-strong);}
+.how{padding:20px; border-radius:var(--radius); border:1px solid var(--line); background:var(--surface);}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.how p{margin:0; color:var(--muted);}
+.how .cta-row{margin:14px 0 0;}
+.faq dt{font:600 1rem "Work Sans",sans-serif; margin-top:16px;}
+.faq dd{margin:.25rem 0 0; color:var(--muted);}
+.pk-head{margin-top:22px;}
+.pk-head .n{font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.06em; color:var(--navy-2); text-transform:uppercase;}
+.pk-head h2{font-family:"Work Sans",sans-serif; font-size:1.6rem; margin:.3rem 0 0;}
+.pcard{margin-top:16px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);}
+.pcard .qmeta{display:flex; gap:.7rem; align-items:baseline; font:600 .72rem "Work Sans",sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--muted-2);}
+.pcard .qmeta .num{font-family:"IBM Plex Mono",monospace; color:var(--navy-2);}
+.pcard .qtext{margin:.6rem 0 .8rem; font-size:1.02rem; line-height:1.5;}
+.pcard .opt{cursor:pointer;}
+.pcard.answered .opt{cursor:default;}
+.pcard.answered .opt.correct{border-color:var(--ok); background:var(--ok-soft);}
+.pcard.answered .opt.correct .l{background:var(--ok); border-color:var(--ok); color:#fff;}
+.pcard.answered .opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.pcard.answered .opt.wrong .l{background:var(--bad); border-color:var(--bad); color:#fff;}
+.verdict{font:700 .78rem "Work Sans",sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-top:14px;}
+.verdict.good{color:var(--ok);} .verdict.bad{color:var(--bad);}
+.area-nav{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px;}
+.area-nav .btn{flex:1 1 30%; justify-content:center; text-align:center;}
+#score-readout{margin-left:auto; font:600 .75rem "IBM Plex Mono",monospace;}
+.acard{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.acard h3{font-size:1.02rem; font-weight:600; margin:0;}
+.acard p{margin:.25rem 0 0; font-size:.88rem; color:var(--muted);}
+.acard .prog{font:600 .75rem "IBM Plex Mono",monospace; color:var(--navy-2);}
+.acard .go{flex:none; font:600 .8rem "Work Sans",sans-serif; letter-spacing:.06em; color:#fff; background:var(--navy); padding:.6em .95em; border-radius:6px; text-decoration:none;}
+.linkbtn{background:none; border:none; padding:0; font:600 .78rem "Work Sans",sans-serif; letter-spacing:.04em; color:var(--muted); text-decoration:underline; cursor:pointer;}
+
+:root{--correct:#1D6B3F; --incorrect:#B23A26; --correct-soft:#E3F1E8; --incorrect-soft:#F8E4E0; --muted-2:#6B6E82;}
+.btn-teal{background:var(--navy); color:#fff;}
+.callout.alert{background:#FBF1CF; border-color:var(--gold);}
+.tcard h3,.acard h3{font-size:1.2rem; text-transform:uppercase;}
+.tcard p,.acard p{font-family:"Work Sans",sans-serif; text-transform:none;}
+.tcard .go,.acard .go{font-family:"Barlow Condensed",sans-serif; font-size:1rem;}
+.why h4{color:var(--brick);}
+.why .others{border-top-color:#D8C27A;}
+.how.main{border-color:var(--gold); background:#FBF1CF;}
+.bonusban{background:var(--navy); color:#fff; border:3px solid var(--gold); border-radius:var(--radius); padding:20px 18px; margin:22px 0; text-align:center; box-shadow:0 8px 22px -12px rgba(19,28,71,.55);}
+.bonusban .free{display:inline-block; background:var(--gold); color:var(--gold-ink); font-family:"Barlow Condensed",sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:1rem; padding:3px 12px; border-radius:999px; margin-bottom:10px;}
+.bonusban h2{color:#fff; font-size:1.9rem; line-height:1.05; margin:0 0 8px;}
+.bonusban p{color:#E6E9F7; margin:0 auto 16px; max-width:34ch;}
+.bonusban .bigbtn{display:block; background:var(--gold); color:var(--gold-ink); text-decoration:none; font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.03em; font-size:1.35rem; padding:15px 12px; border-radius:8px;}
+.bonusban .bigbtn:hover,.bonusban .bigbtn:focus-visible{background:#fff; outline:3px solid var(--gold);}
+</style>
+</head>
+<body>
+<div class="shell wide">
+
+  <div class="topbar">
+    <svg class="mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <rect width="30" height="30" rx="5" fill="#131C47"/>
+      <path d="M7 22L13 15L17 19L23 10" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 9.5H23.5V14.5" stroke="#D6A61E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand">ParaPathways Study Suite</span>
+    <span class="brand-sub">— Digital Companion</span>
+  </div>
+
+  <a href="./" class="back-link">← All sets</a>
+  <div class="runbar"><span>PARAPATHWAYS QUESTION BANK</span><span id="score-readout"></span></div>
+  <div class="pk-head"><div class="n">Reading · Set 4 of 18 · 25 questions</div><h2>Reading, Set 4</h2></div>
+  
+<div class="pcard" data-q="1">
+  <div class="qmeta"><span class="num">Q1</span><span>Context clues (definition)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"A herbivore, an animal that eats only plants, spends much of its day grazing."
+
+What is a herbivore?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">An animal that lives in water</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">An animal that sleeps all day</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">An animal that eats only meat</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">An animal that eats only plants</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>The sentence defines the word right after it: an animal that eats only plants.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Water habitat is not mentioned.</p><p><b>B. </b>The sentence says it spends the day grazing, not sleeping.</p><p><b>C. </b>Eating only meat describes a carnivore, the opposite.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="2">
+  <div class="qmeta"><span class="num">Q2</span><span>Context clues (synonym)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The tiny, minuscule ant carried a crumb many times its size."
+
+What does minuscule mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Very fast</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Very strong</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Very old</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Very small</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Minuscule appears next to tiny, a synonym, so it means very small.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Speed is not described.</p><p><b>B. </b>Strength is shown by carrying the crumb, but minuscule describes size.</p><p><b>C. </b>Age is not described.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="3">
+  <div class="qmeta"><span class="num">Q3</span><span>Context clues (antonym)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"Unlike his messy brother, Jonah kept his room immaculate."
+
+What does immaculate mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Large and roomy</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Dark</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Messy</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Perfectly clean</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>'Unlike his messy brother' signals the opposite of messy, so it means very clean.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Size is not part of the contrast.</p><p><b>B. </b>Lighting is not part of the contrast.</p><p><b>C. </b>Messy describes the brother, the contrast.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="4">
+  <div class="qmeta"><span class="num">Q4</span><span>Context clues (example)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"Citrus fruits, such as oranges, lemons, and limes, are high in vitamin C."
+
+What are citrus fruits?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Vegetables</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Fruits that grow underground</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Fruits that are always sweet</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Fruits like oranges and lemons</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>The examples oranges, lemons, and limes show what citrus fruits are.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>The sentence calls them fruits.</p><p><b>B. </b>These fruits grow on trees, not underground.</p><p><b>C. </b>Lemons and limes are sour, so citrus fruits are not always sweet.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="5">
+  <div class="qmeta"><span class="num">Q5</span><span>Context clues (inference)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"After running the race, Mia was so parched that she drank three bottles of water."
+
+What does parched mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Very happy</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">Very thirsty</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Very hungry</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Very cold</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Drinking three bottles of water shows she was very thirsty.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Drinking water does not show happiness.</p><p><b>C. </b>Food is not mentioned.</p><p><b>D. </b>Nothing suggests cold.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="6">
+  <div class="qmeta"><span class="num">Q6</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The cheerful music lifted everyone's spirits, and soon the whole room was smiling and dancing."
+
+What does lifted everyone's spirits mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Made everyone leave</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">Made everyone feel happier</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Made everyone quiet</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Made everyone tired</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Smiling and dancing show the music made people feel better.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>People stayed and danced.</p><p><b>C. </b>Dancing and smiling are not quiet.</p><p><b>D. </b>Dancing does not show tiredness.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="7">
+  <div class="qmeta"><span class="num">Q7</span><span>Context clues (contrast)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"Although the test looked difficult, it was actually quite simple."
+
+Which word is the opposite of difficult in this sentence?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Actually</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Looked</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Test</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Simple</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>The word although sets up a contrast between difficult and simple.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Actually signals the surprise but is not the opposite word.</p><p><b>B. </b>Looked is a verb, not the opposite.</p><p><b>C. </b>Test is what is being described.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="8">
+  <div class="qmeta"><span class="num">Q8</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The scientist had to be meticulous, checking every measurement twice so there were no mistakes."
+
+What does meticulous mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Careless</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Very fast and rushed</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Extremely careful</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Loud</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Checking every measurement twice to avoid mistakes shows extreme care.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Careless is the opposite of the clue.</p><p><b>B. </b>Checking twice suggests care, not speed.</p><p><b>D. </b>Sound is not mentioned.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="9">
+  <div class="qmeta"><span class="num">Q9</span><span>Context clues (definition)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The town held a festival, a large celebration with music, food, and games."
+
+What is a festival?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">A school test</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">A large celebration</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">A quiet library</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">A small meeting</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>The phrase after the comma defines festival as a large celebration.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Music, food, and games do not describe a test.</p><p><b>C. </b>A celebration with music is not quiet.</p><p><b>D. </b>Large is the opposite of small.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="10">
+  <div class="qmeta"><span class="num">Q10</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The puppy was so curious that it sniffed every corner and poked its nose into every box."
+
+What does curious mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Afraid of new things</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Tired and sleepy</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Eager to explore and learn</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Angry and loud</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Sniffing everything and poking into boxes show eagerness to explore.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Exploring every corner is the opposite of fear.</p><p><b>B. </b>An active puppy is not sleepy.</p><p><b>D. </b>Nothing suggests anger.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="11">
+  <div class="qmeta"><span class="num">Q11</span><span>Context clues (synonym)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The bridge was sturdy, or strong, enough to hold many heavy trucks."
+
+What does sturdy mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Old</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Weak</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Strong</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Narrow</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>The words 'or strong' give the meaning directly.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Age is not discussed.</p><p><b>B. </b>Weak is the opposite.</p><p><b>D. </b>Width is not discussed.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="12">
+  <div class="qmeta"><span class="num">Q12</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The bakery was bustling with customers; every table was full and the line went out the door."
+
+What does bustling mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Empty and very quiet all day</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">Busy and full of activity</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Dirty</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Closed</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Full tables and a long line show the bakery is very busy.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Full tables are the opposite of empty.</p><p><b>C. </b>Cleanliness is not described.</p><p><b>D. </b>Customers are inside, so it is open.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="13">
+  <div class="qmeta"><span class="num">Q13</span><span>Context clues (example)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The museum displays artifacts, like ancient coins, tools, and pottery."
+
+What are artifacts?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Paintings of the sky</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Modern computers and phones on display</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Objects made by people long ago</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Living animals</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Ancient coins, tools, and pottery are examples of objects made by people in the past.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>The examples are not paintings.</p><p><b>B. </b>The examples are ancient, not modern.</p><p><b>D. </b>The examples are objects, not animals.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="14">
+  <div class="qmeta"><span class="num">Q14</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The coach praised the players, telling them they had played a wonderful game."
+
+What does praised mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Punished</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">Spoke well of</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Yelled at</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Ignored</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Telling players they played a wonderful game is speaking well of them.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Compliments are the opposite of punishment.</p><p><b>C. </b>Kind words are not yelling.</p><p><b>D. </b>The coach spoke to them, so they were not ignored.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="15">
+  <div class="qmeta"><span class="num">Q15</span><span>Context clues (antonym)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The first puppy was timid, but the second one was bold and ran right up to us."
+
+What does bold mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Small</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Shy and fearful</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Sleepy</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Brave and confident</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Bold contrasts with timid and is shown by running right up to people.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Size is not compared.</p><p><b>B. </b>Shy and fearful describes timid, the opposite.</p><p><b>C. </b>Running up to people is not sleepy.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="16">
+  <div class="qmeta"><span class="num">Q16</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The instructions were so vague that no one knew exactly what to do."
+
+What does vague mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Printed</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Long</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Unclear</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Clear and detailed</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>No one knowing what to do shows the instructions were unclear.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Being printed does not explain the confusion.</p><p><b>B. </b>Length is not the issue described.</p><p><b>D. </b>Clear instructions would tell people what to do.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="17">
+  <div class="qmeta"><span class="num">Q17</span><span>Context clues (cause and effect)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"Because the river flooded, the road was submerged under several feet of water."
+
+What does submerged mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Very dry</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Painted</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Covered by water</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Made of stone</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>A road under several feet of water is covered by it.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Flooding is the opposite of dry.</p><p><b>B. </b>Paint is not mentioned.</p><p><b>D. </b>Material is not described.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="18">
+  <div class="qmeta"><span class="num">Q18</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The tiny village was remote, many miles from the nearest town, with no roads leading to it."
+
+What does remote mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Modern</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Crowded with many people and buildings</span></button><button type="button" class="opt" data-letter="C" data-correct="1"><span class="l">C</span><span class="t">Far away and hard to reach</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Near the city</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why C is correct</h4><p>Being many miles from town with no roads shows it is far away and isolated.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Modernity is not described.</p><p><b>B. </b>A tiny village far from town is not crowded.</p><p><b>D. </b>It is many miles from the nearest town.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="19">
+  <div class="qmeta"><span class="num">Q19</span><span>Context clues (definition)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"Erosion, the slow wearing away of soil by wind and water, changed the shape of the cliff."
+
+What is erosion?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">A sudden earthquake</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">The slow wearing away of soil</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">The building of a cliff</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">The growth of plants</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>The definition follows the word between commas.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Erosion is described as slow, not sudden.</p><p><b>C. </b>Erosion wears land away rather than building it.</p><p><b>D. </b>Plants are not mentioned.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="20">
+  <div class="qmeta"><span class="num">Q20</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"Dad was furious when he saw the broken window; his face turned red and he shouted."
+
+What does furious mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Very happy</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">Very angry</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Very tired</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Very calm</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>A red face and shouting show strong anger.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>His reaction does not show happiness.</p><p><b>C. </b>His reaction is not one of tiredness.</p><p><b>D. </b>Shouting is not calm.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="21">
+  <div class="qmeta"><span class="num">Q21</span><span>Context clues (multiple clues)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The ancient castle had crumbling walls, rusty gates, and towers that were hundreds of years old."
+
+What does ancient mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">Small</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Brand new</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Brightly painted</span></button><button type="button" class="opt" data-letter="D" data-correct="1"><span class="l">D</span><span class="t">Very old</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why D is correct</h4><p>Crumbling walls and towers hundreds of years old show the castle is very old.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>Size is not described.</p><p><b>B. </b>Crumbling walls are the opposite of new.</p><p><b>C. </b>Color is not described.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="22">
+  <div class="qmeta"><span class="num">Q22</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The kind librarian was always willing to assist students who needed help finding books."
+
+What does assist mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Help</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Scold</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Leave</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Ignore</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>The phrase 'students who needed help' shows assist means help.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>A kind librarian is not scolding.</p><p><b>C. </b>Assisting means staying to help, not leaving.</p><p><b>D. </b>Being willing to assist is the opposite of ignoring.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="23">
+  <div class="qmeta"><span class="num">Q23</span><span>Context clues (contrast)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The summer was scorching, unlike the mild spring we had enjoyed."
+
+What does scorching mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Very hot</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Rainy</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Very mild</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Windy</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>Scorching contrasts with mild and describes summer, so it means very hot.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>Rain is not mentioned.</p><p><b>C. </b>Mild describes the spring, the contrast.</p><p><b>D. </b>Wind is not mentioned.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="24">
+  <div class="qmeta"><span class="num">Q24</span><span>Context clues</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the sentence.
+
+"The tired hikers decided to halt for lunch before continuing up the mountain."
+
+What does halt mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="1"><span class="l">A</span><span class="t">Stop</span></button><button type="button" class="opt" data-letter="B" data-correct="0"><span class="l">B</span><span class="t">Climb faster</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">Shout</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">Run</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why A is correct</h4><p>They halt for lunch before continuing, so halt means stop.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>B. </b>They pause before continuing; they do not climb faster.</p><p><b>C. </b>Shouting is not described.</p><p><b>D. </b>They are stopping for lunch, not running.</p></div></div>
+  </div>
+</div>
+<div class="pcard" data-q="25">
+  <div class="qmeta"><span class="num">Q25</span><span>Context clues (using the whole passage)</span></div>
+  <div class="qtext" style="white-space:pre-wrap;">Read the passage.
+
+"The storm left the park in disarray. Branches lay everywhere, benches were tipped over, and trash was scattered across the grass."
+
+What does disarray mean?</div>
+  <button type="button" class="opt" data-letter="A" data-correct="0"><span class="l">A</span><span class="t">A sunny day</span></button><button type="button" class="opt" data-letter="B" data-correct="1"><span class="l">B</span><span class="t">A messy, disorganized state</span></button><button type="button" class="opt" data-letter="C" data-correct="0"><span class="l">C</span><span class="t">A large crowd</span></button><button type="button" class="opt" data-letter="D" data-correct="0"><span class="l">D</span><span class="t">A neat and tidy state</span></button>
+  <div class="result" hidden>
+    <div class="verdict"></div>
+    <div class="why"><h4>Why B is correct</h4><p>Scattered branches, tipped benches, and trash describe a mess.</p>
+      <div class="others"><h4>Why the others are wrong</h4><p><b>A. </b>The passage is about storm damage, not weather after.</p><p><b>C. </b>No crowd is mentioned.</p><p><b>D. </b>The details show the opposite of tidy.</p></div></div>
+  </div>
+</div>
+  <div class="area-nav"><a class="btn btn-ghost" href="reading-03.html">← Previous set</a><a class="btn btn-ghost" href="./">All sets</a><a class="btn btn-navy" href="reading-05.html">Next set →</a></div>
+
+  <footer>
+    <p>Not affiliated with, endorsed by, or sponsored by Educational Testing Service (ETS), the owner of the ParaPathways assessment.</p>
+    <p>© 2026 CLEAR Thinking Guides. All rights reserved.</p>
+  </footer>
+</div>
+<script>
+(function(){
+var KEY="parapathways-qb:reading-04", saved={};
+try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ saved={}; }
+var cards=document.querySelectorAll('.pcard'), TOTAL=cards.length;
+function score(){ var a=0,c=0; cards.forEach(function(k){ if(k.classList.contains('answered')){a++; if(k.dataset.ok==='1')c++;} });
+  document.getElementById('score-readout').textContent=a+' / '+TOTAL+' answered'+(a?'  ·  '+c+' correct':''); }
+function reveal(card,letter,persist){
+  if(card.classList.contains('answered')) return;
+  var opt=card.querySelector('button.opt[data-letter="'+letter+'"]'); if(!opt) return;
+  card.classList.add('answered'); var ok=opt.dataset.correct==='1'; card.dataset.ok=ok?'1':'0';
+  opt.classList.add(ok?'correct':'wrong');
+  if(!ok){ var r=card.querySelector('button.opt[data-correct="1"]'); if(r) r.classList.add('correct'); }
+  var res=card.querySelector('.result'); res.hidden=false;
+  var v=res.querySelector('.verdict'); v.textContent=ok?'Correct':'Not quite'; v.className='verdict '+(ok?'good':'bad');
+  if(persist){ saved[card.dataset.q]=[letter,ok?1:0]; try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} }
+}
+cards.forEach(function(card){
+  card.querySelectorAll('button.opt').forEach(function(b){ b.addEventListener('click',function(){ reveal(card,b.dataset.letter,true); score(); }); });
+  var s=saved[card.dataset.q]; if(s) reveal(card,s[0],false);
+});
+score();
+})();
+</script>
+</body>
+</html>
